@@ -1,0 +1,1660 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vintage Furniture — Designed for Comfort. Crafted for Life.</title>
+<meta name="description" content="Vintage Furniture — premium sofas, chairs, tables and complete furniture solutions. Explore collections, download catalogues, and get expert consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ CONFIG-DRIVEN TOKENS ============ */
+:root{
+  --charcoal:#1C1C1C;
+  --charcoal-soft:#2A2926;
+  --beige:#E8DED0;
+  --cream:#F7F4EF;
+  --taupe:#B8A99A;
+  --white:#FFFFFF;
+  --gold:#B89B5E;
+  --gold-soft: rgba(184,155,94,0.35);
+  --line: rgba(28,28,28,0.12);
+  --line-on-dark: rgba(247,244,239,0.14);
+  --shadow: 0 20px 60px -25px rgba(28,28,28,0.35);
+  --serif: 'Fraunces', 'Georgia', serif;
+  --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --radius: 2px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family: var(--sans);
+  color: var(--charcoal);
+  background: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family: inherit; cursor:pointer; border:none; background:none;}
+ul{list-style:none;}
+.container{max-width:1280px; margin:0 auto; padding:0 40px;}
+@media (max-width:768px){ .container{padding:0 20px;} }
+
+h1,h2,h3,h4{ font-family: var(--serif); font-weight:500; letter-spacing:-0.01em; color: var(--charcoal); }
+.eyebrow{
+  font-family: var(--sans); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); font-weight:700; display:inline-flex; align-items:center; gap:10px; margin-bottom:18px;
+}
+.eyebrow::before{ content:""; width:28px; height:1px; background: var(--gold); display:inline-block; }
+.section-head{ max-width:640px; margin-bottom:56px; }
+.section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+.section-head h2{ font-size: clamp(30px,4vw,46px); line-height:1.1; margin-bottom:16px; }
+.section-head p{ color:#5A574F; font-size:16.5px; }
+section{ padding: 110px 0; position:relative; }
+@media (max-width:768px){ section{ padding: 72px 0; } }
+/* keep anchored sections from hiding behind the fixed header when scrolled to */
+[id]{ scroll-margin-top: 110px; }
+@media (max-width:768px){ [id]{ scroll-margin-top: 84px; } }
+
+/* reveal-on-scroll */
+.reveal{ opacity:0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in{ opacity:1; transform: translateY(0); }
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding: 16px 32px; font-size:13.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  border-radius: var(--radius); transition: all .35s var(--ease); white-space:nowrap;
+}
+.btn-primary{ background: var(--charcoal); color: var(--cream); }
+.btn-primary:hover{ background: var(--gold); color: var(--charcoal); transform: translateY(-2px); }
+.btn-ghost{ background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.55); }
+.btn-ghost:hover{ background: rgba(255,255,255,0.12); border-color: var(--white); }
+.btn-outline-dark{ background: transparent; color: var(--charcoal); border: 1px solid var(--charcoal); }
+.btn-outline-dark:hover{ background: var(--charcoal); color: var(--cream); }
+.btn-gold{ background: var(--gold); color: var(--charcoal); }
+.btn-gold:hover{ background: var(--charcoal); color: var(--cream); }
+.btn-sm{ padding: 11px 22px; font-size:12px; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline: 2px solid var(--gold); outline-offset: 3px;
+}
+
+/* ============ HEADER ============ */
+header{
+  position: fixed; top:0; left:0; right:0; z-index: 500;
+  background: rgba(247,244,239,0.88); backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: all .4s var(--ease);
+  padding: 26px 0;
+}
+header.scrolled{ padding: 14px 0; border-bottom: 1px solid var(--line); box-shadow: 0 8px 30px -20px rgba(0,0,0,0.25); }
+.nav-wrap{ display:flex; align-items:center; justify-content:space-between; }
+.logo{ display:flex; align-items:center; gap:12px; }
+.logo-mark{
+  width:42px; height:42px; border-radius:50%; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  transition: all .4s var(--ease); flex-shrink:0; background: var(--charcoal);
+}
+.logo-mark img{ width:100%; height:100%; object-fit:cover; display:block; }
+header.scrolled .logo-mark{ width:36px; height:36px; }
+.logo-text{ line-height:1.05; }
+.logo-text .name{ font-family: var(--serif); font-size:19px; font-weight:600; letter-spacing:0.01em; }
+.logo-text .sub{ font-family: var(--sans); font-size:9.5px; letter-spacing:0.18em; text-transform:uppercase; color: var(--gold); font-weight:700; }
+nav.primary-nav{ display:flex; gap:40px; }
+nav.primary-nav a{ font-size:13.5px; font-weight:600; letter-spacing:0.03em; position:relative; padding: 6px 0; }
+nav.primary-nav a::after{ content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background: var(--gold); transition: width .3s var(--ease); }
+nav.primary-nav a:hover::after, nav.primary-nav a.active::after{ width:100%; }
+.nav-actions{ display:flex; align-items:center; gap:14px; }
+.icon-btn{
+  width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--line); transition: all .3s var(--ease);
+}
+.icon-btn:hover{ border-color: var(--gold); background: var(--gold-soft); }
+.hamburger{ display:none; width:42px; height:42px; align-items:center; justify-content:center; flex-direction:column; gap:5px; border:1px solid var(--line); border-radius:50%; }
+.hamburger span{ width:18px; height:1.5px; background: var(--charcoal); display:block; transition: all .3s var(--ease); }
+.hamburger.open span:nth-child(1){ transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2){ opacity:0; }
+.hamburger.open span:nth-child(3){ transform: translateY(-6.5px) rotate(-45deg); }
+
+/* mobile nav overlay */
+.mobile-nav{
+  position: fixed; inset:0; background: var(--charcoal); z-index: 490;
+  display:flex; flex-direction:column; justify-content:center; padding: 40px;
+  transform: translateY(-100%); transition: transform .5s var(--ease); opacity:0;
+}
+.mobile-nav.open{ transform: translateY(0); opacity:1; }
+.mobile-nav a{ color: var(--cream); font-family: var(--serif); font-size: 32px; padding: 14px 0; border-bottom: 1px solid var(--line-on-dark); }
+.mobile-nav .mobile-cta{ margin-top:30px; display:flex; flex-direction:column; gap:14px; }
+
+@media (max-width: 900px){
+  nav.primary-nav{ display:none; }
+  .nav-actions .icon-btn.desktop-only{ display:none; }
+  .nav-actions .btn{ display:none; }
+  .hamburger{ display:flex; }
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative; min-height: 100vh; display:flex; align-items:flex-end;
+  background: linear-gradient(180deg, rgba(20,19,17,0.35) 0%, rgba(15,14,13,0.55) 55%, rgba(10,10,9,0.86) 100%),
+    url('https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+  color: var(--white); padding-bottom: 90px; padding-top: 160px;
+}
+.hero-inner{ max-width: 760px; }
+.hero .eyebrow{ color: var(--gold); }
+.hero h1{
+  color: var(--white); font-size: clamp(40px, 6.4vw, 78px); line-height: 1.03; font-weight:500;
+  margin-bottom: 26px; letter-spacing: -0.015em;
+}
+.hero h1 em{ font-style: italic; color: var(--beige); font-weight: 400;}
+.hero p.sub{ font-size: clamp(16px,1.6vw,19px); color: rgba(247,244,239,0.86); max-width: 540px; margin-bottom: 38px; }
+.hero-ctas{ display:flex; gap:18px; flex-wrap:wrap; margin-bottom: 36px; }
+.trust-line{ font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color: rgba(247,244,239,0.7); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.trust-line .dot{ width:4px; height:4px; border-radius:50%; background: var(--gold); display:inline-block; }
+.scroll-cue{
+  position:absolute; right:40px; bottom:40px; display:flex; flex-direction:column; align-items:center; gap:10px;
+  color: rgba(247,244,239,0.7); font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
+}
+.scroll-cue .line{ width:1px; height:46px; background: linear-gradient(180deg, rgba(255,255,255,0.8), transparent); animation: scrollpulse 2s infinite; }
+@keyframes scrollpulse{ 0%{ transform: scaleY(0); transform-origin:top;} 50%{ transform: scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{ transform: scaleY(0); transform-origin:bottom;} }
+@media (max-width:768px){ .scroll-cue{ display:none; } .hero{ padding-top:130px; padding-bottom:60px; align-items:flex-end;} }
+
+/* ============ CATEGORY GRID ============ */
+.cat-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+@media (max-width:1080px){ .cat-grid{ grid-template-columns: repeat(2,1fr);} }
+@media (max-width:560px){ .cat-grid{ grid-template-columns: 1fr;} }
+.cat-card{
+  position:relative; border-radius: var(--radius); overflow:hidden; aspect-ratio: 3/4;
+  cursor:pointer; box-shadow: var(--shadow);
+}
+.cat-card img{ width:100%; height:100%; object-fit:cover; transition: transform .7s var(--ease); }
+.cat-card::before{
+  content:""; position:absolute; inset:0; z-index:1;
+  background: linear-gradient(180deg, rgba(28,28,28,0) 30%, rgba(20,19,17,0.92) 100%);
+  transition: background .4s var(--ease);
+}
+.cat-card:hover img{ transform: scale(1.08); }
+.cat-card:hover::before{ background: linear-gradient(180deg, rgba(28,28,28,0.25) 0%, rgba(20,19,17,0.95) 100%); }
+.cat-info{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding: 24px; color: var(--white); }
+.cat-info h3{ color:var(--white); font-size:22px; margin-bottom:6px; }
+.cat-info p{ font-size:13px; color: rgba(247,244,239,0.78); max-height:0; overflow:hidden; opacity:0; transition: all .4s var(--ease); }
+.cat-card:hover .cat-info p{ max-height:60px; opacity:1; margin-bottom:14px; }
+.cat-info .cat-btn{
+  display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  color: var(--gold); opacity:0; transform: translateY(8px); transition: all .4s var(--ease) .05s;
+}
+.cat-card:hover .cat-info .cat-btn{ opacity:1; transform: translateY(0); }
+.cat-info .cat-btn svg{ transition: transform .3s var(--ease); }
+.cat-card:hover .cat-info .cat-btn svg{ transform: translateX(4px); }
+
+/* ============ CATALOGUE STRIP (within category section) ============ */
+.cat-dl-row{
+  display:flex; justify-content:space-between; align-items:center; gap:20px; margin-top:56px;
+  padding: 30px 34px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white);
+  flex-wrap:wrap;
+}
+.cat-dl-row .left h4{ font-size:19px; margin-bottom:6px; }
+.cat-dl-row .left p{ color:#6b675e; font-size:14px; }
+
+/* ============ FEATURED PRODUCTS ============ */
+.filter-pills{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:46px; }
+.pill{
+  padding:10px 20px; border:1px solid var(--line); border-radius:30px; font-size:12.5px; font-weight:700;
+  letter-spacing:0.04em; text-transform:uppercase; transition: all .3s var(--ease); color:#5A574F;
+}
+.pill:hover{ border-color: var(--gold); color: var(--charcoal); }
+.pill.active{ background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+.product-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 30px 26px; }
+@media (max-width:1100px){ .product-grid{ grid-template-columns: repeat(2,1fr);} }
+@media (max-width:640px){ .product-grid{ grid-template-columns: 1fr;} }
+.product-card{ background: var(--white); border-radius: var(--radius); overflow:hidden; border: 1px solid var(--line); transition: all .4s var(--ease); }
+.product-card:hover{ box-shadow: var(--shadow); transform: translateY(-6px); }
+.product-card .thumb{ position:relative; aspect-ratio: 4/3.1; overflow:hidden; }
+.product-card .thumb img{ width:100%; height:100%; object-fit:cover; transition: transform .7s var(--ease); }
+.product-card:hover .thumb img{ transform: scale(1.06); }
+.product-card .tag{ position:absolute; top:14px; left:14px; background: rgba(247,244,239,0.92); color:var(--charcoal); font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:6px 12px; border-radius:20px; }
+.product-card .body{ padding: 22px; }
+.product-card .body .cat{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color: var(--gold); font-weight:700; margin-bottom:8px; }
+.product-card .body h3{ font-size:20px; margin-bottom:8px; }
+.product-card .body p{ font-size:13.5px; color:#6b675e; margin-bottom:16px; }
+.product-card .price-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.product-card .price{ font-family: var(--serif); font-size:15px; color: var(--charcoal); }
+.product-card .cta-row{ display:flex; gap:10px; }
+.product-card .cta-row .btn{ flex:1; padding:12px 14px; font-size:11px; }
+
+/* ============ WHY CHOOSE ============ */
+.why-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 44px 36px; }
+@media (max-width:900px){ .why-grid{ grid-template-columns: repeat(2,1fr);} }
+@media (max-width:560px){ .why-grid{ grid-template-columns: 1fr;} }
+.why-item .icon{ width:52px; height:52px; border-radius:50%; border:1px solid var(--gold); display:flex; align-items:center; justify-content:center; margin-bottom:22px; color: var(--gold); }
+.why-item h3{ font-size:19px; margin-bottom:10px; }
+.why-item p{ font-size:14px; color:#6b675e; }
+.why-section{ background: var(--beige); }
+
+/* ============ CUSTOM SPLIT ============ */
+.split{ display:grid; grid-template-columns: 1fr 1fr; align-items:stretch; }
+.split .img-side{ position:relative; min-height:520px; overflow:hidden; }
+.split .img-side img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.split .text-side{ display:flex; flex-direction:column; justify-content:center; padding: 70px; background: var(--charcoal); color: var(--cream); }
+.split .text-side h2{ color: var(--cream); font-size: clamp(30px,3.6vw,42px); margin-bottom:20px; }
+.split .text-side p{ color: rgba(247,244,239,0.78); margin-bottom: 34px; max-width:440px; }
+@media (max-width:900px){ .split{ grid-template-columns: 1fr; } .split .img-side{ min-height:340px;} .split .text-side{ padding: 50px 30px;} }
+
+/* ============ CATALOGUE DARK SECTION ============ */
+.catalogue-dark{ background: var(--charcoal); color: var(--cream); }
+.catalogue-dark .section-head h2, .catalogue-dark .section-head p{ color: var(--cream); }
+.catalogue-dark .section-head p{ color: rgba(247,244,239,0.7); }
+.cat-pdf-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+@media (max-width:980px){ .cat-pdf-grid{ grid-template-columns: repeat(2,1fr);} }
+@media (max-width:600px){ .cat-pdf-grid{ grid-template-columns: 1fr;} }
+.pdf-card{ background: var(--charcoal-soft); border: 1px solid var(--line-on-dark); border-radius: var(--radius); overflow:hidden; transition: all .35s var(--ease); }
+.pdf-card:hover{ border-color: var(--gold); transform: translateY(-4px); }
+.pdf-card .cover{ aspect-ratio: 16/10; overflow:hidden; }
+.pdf-card .cover img{ width:100%; height:100%; object-fit:cover; }
+.pdf-card .info{ padding:22px; }
+.pdf-card .info h4{ color: var(--cream); font-size:18px; margin-bottom:6px; }
+.pdf-card .info .count{ color: var(--gold); font-size:12px; letter-spacing:0.06em; margin-bottom:18px; display:block; }
+.pdf-card .info .btn{ width:100%; }
+
+/* ============ ABOUT ============ */
+.about-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items:center; }
+@media (max-width:900px){ .about-grid{ grid-template-columns:1fr; gap:40px;} }
+.about-copy p{ color:#5A574F; font-size:16px; margin-bottom: 30px; }
+.stats-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap: 30px; }
+.stat h3{ font-family: var(--serif); font-size: clamp(34px,4vw,46px); color: var(--gold); margin-bottom:6px; }
+.stat p{ font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; color:#6b675e; font-weight:600; }
+.about-img-wrap{ position:relative; }
+.about-logo-badge{
+  position:absolute; top:-18px; left:-18px; z-index:3; width:76px; height:76px; border-radius:50%;
+  background: var(--white); box-shadow: var(--shadow); padding:6px; overflow:hidden;
+}
+.about-logo-badge img{ width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+@media (max-width:640px){ .about-logo-badge{ width:58px; height:58px; top:-12px; left:-12px; } }
+.about-img{
+  position:relative; display:block; border-radius: var(--radius); overflow:hidden; aspect-ratio: 4/5; box-shadow: var(--shadow);
+  cursor:pointer; transition: box-shadow .3s var(--ease);
+}
+.about-img img{ width:100%; height:100%; object-fit:cover; transition: transform .5s var(--ease); }
+.about-img:hover img, .about-img:focus-visible img{ transform: scale(1.05); }
+.about-img:focus-visible{ outline: 3px solid var(--gold); outline-offset: 3px; }
+.about-img-overlay{
+  position:absolute; left:0; right:0; bottom:0; z-index:2; padding:20px 22px;
+  display:flex; align-items:center; gap:10px; color: var(--white); font-size:13px; font-weight:700;
+  letter-spacing:0.04em; background: linear-gradient(180deg, rgba(20,19,17,0) 0%, rgba(20,19,17,0.85) 100%);
+  opacity:0; transform: translateY(8px); transition: all .35s var(--ease);
+}
+.about-img:hover .about-img-overlay, .about-img:focus-visible .about-img-overlay{ opacity:1; transform: translateY(0); }
+
+/* ============ TESTIMONIALS ============ */
+.testi-wrap{ position:relative; max-width: 760px; margin: 0 auto; text-align:center; }
+.testi-slide{ display:none; }
+.testi-slide.active{ display:block; animation: fadein .6s var(--ease); }
+@keyframes fadein{ from{opacity:0; transform: translateY(10px);} to{opacity:1; transform:translateY(0);} }
+.stars{ color: var(--gold); font-size:18px; letter-spacing:3px; margin-bottom: 22px; }
+.testi-slide blockquote{ font-family: var(--serif); font-size: clamp(20px,2.6vw,28px); line-height:1.5; color: var(--charcoal); margin-bottom: 26px; font-style: italic; }
+.testi-slide cite{ font-style:normal; font-size:13.5px; font-weight:700; letter-spacing:0.04em; color:#6b675e; }
+.testi-nav{ display:flex; justify-content:center; gap:14px; margin-top: 40px; }
+.testi-dot{ width:9px; height:9px; border-radius:50%; background: var(--line); transition: all .3s var(--ease); }
+.testi-dot.active{ background: var(--gold); width:26px; border-radius:5px; }
+
+/* ============ INSTAGRAM GRID ============ */
+.insta-grid{ display:grid; grid-template-columns: repeat(6,1fr); gap: 14px; }
+@media (max-width:900px){ .insta-grid{ grid-template-columns: repeat(3,1fr);} }
+@media (max-width:480px){ .insta-grid{ grid-template-columns: repeat(2,1fr);} }
+.insta-item{ position:relative; aspect-ratio:1/1; overflow:hidden; border-radius: var(--radius); }
+.insta-item img{ width:100%; height:100%; object-fit:cover; transition: transform .5s var(--ease); }
+.insta-item:hover img{ transform: scale(1.1); }
+.insta-item::after{ content:"♡"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:white; font-size:26px; background:rgba(28,28,28,0); opacity:0; transition: all .35s var(--ease); }
+.insta-item:hover::after{ background: rgba(28,28,28,0.35); opacity:1; }
+
+/* ============ FINAL CTA ============ */
+.final-cta{
+  background: linear-gradient(180deg, rgba(15,14,13,0.55), rgba(10,10,9,0.88)),
+    url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+  color: var(--white); text-align:center; padding: 130px 0;
+}
+.final-cta h2{ color: var(--white); font-size: clamp(32px,4.6vw,52px); margin-bottom:18px; }
+.final-cta p{ color: rgba(247,244,239,0.82); max-width:520px; margin: 0 auto 40px; font-size:16.5px; }
+.final-cta .btns{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+/* ============ CONTACT ============ */
+.contact-wrap{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap:70px; }
+@media (max-width:900px){ .contact-wrap{ grid-template-columns:1fr; gap:40px;} }
+.contact-info-item{ display:flex; gap:16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.contact-info-item .ico{ width:44px; height:44px; border-radius:50%; background: var(--beige); display:flex; align-items:center; justify-content:center; flex-shrink:0; color: var(--charcoal); }
+.contact-info-item h4{ font-size:15px; margin-bottom:4px; }
+.contact-info-item p{ font-size:13.5px; color:#6b675e; }
+.form-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+.form-grid .full{ grid-column: 1/-1; }
+@media (max-width:560px){ .form-grid{ grid-template-columns:1fr;} }
+.field label{ display:block; font-size:11.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:9px; color:#5A574F; }
+.field input, .field select, .field textarea{
+  width:100%; padding: 14px 16px; border:1px solid var(--line); border-radius: var(--radius); background: var(--white);
+  font-family: var(--sans); font-size:14.5px; color: var(--charcoal); transition: border-color .3s var(--ease);
+}
+.field input:focus, .field select:focus, .field textarea:focus{ border-color: var(--gold); }
+.field textarea{ resize: vertical; min-height:100px; }
+.field.error input, .field.error textarea{ border-color:#c0503f; }
+.field .err-msg{ display:none; font-size:11.5px; color:#c0503f; margin-top:6px; }
+.field.error .err-msg{ display:block; }
+.privacy-note{ font-size:12px; color:#8a867c; margin-top:16px; line-height:1.6; }
+.form-success{ display:none; text-align:center; padding: 30px 10px; }
+.form-success.show{ display:block; animation: fadein .5s var(--ease); }
+.form-success .tick{ width:60px; height:60px; border-radius:50%; background: var(--beige); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; color: var(--charcoal); font-size:26px; }
+
+/* ============ FOOTER ============ */
+footer{ background: var(--charcoal); color: rgba(247,244,239,0.75); padding: 90px 0 30px; }
+.footer-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap:50px; margin-bottom: 60px; }
+@media (max-width:900px){ .footer-grid{ grid-template-columns: 1fr 1fr; gap:40px 30px;} }
+@media (max-width:560px){ .footer-grid{ grid-template-columns: 1fr; } }
+.footer-grid h5{ color: var(--cream); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:22px; font-weight:700; }
+.footer-grid .brand-name{ font-family: var(--serif); color: var(--cream); font-size:24px; margin-bottom:10px; }
+.footer-grid .brand-tag{ font-style:italic; color: var(--gold); font-size:14px; margin-bottom:20px; }
+.footer-grid ul li{ margin-bottom:12px; font-size:14px; }
+.footer-grid ul li a:hover{ color: var(--gold); }
+.footer-social{ display:flex; gap:12px; margin-top:20px; }
+.footer-social a{ width:38px; height:38px; border:1px solid var(--line-on-dark); border-radius:50%; display:flex; align-items:center; justify-content:center; transition: all .3s var(--ease); }
+.footer-social a:hover{ border-color: var(--gold); color: var(--gold); }
+.footer-bottom{ border-top:1px solid var(--line-on-dark); padding-top:26px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:12.5px; }
+.footer-bottom a:hover{ color: var(--gold); }
+
+/* ============ WHATSAPP FLOAT ============ */
+.wa-float{
+  position: fixed; right: 26px; bottom: 26px; z-index: 400;
+  width:60px; height:60px; border-radius:50%; background:#25D366; color:white;
+  display:flex; align-items:center; justify-content:center; box-shadow: 0 10px 30px -8px rgba(37,211,102,0.6);
+  transition: transform .3s var(--ease);
+}
+.wa-float:hover{ transform: scale(1.08); }
+.wa-float::before{
+  content:""; position:absolute; inset:0; border-radius:50%; background:#25D366; opacity:0.55;
+  animation: wapulse 2.4s infinite; z-index:-1;
+}
+@keyframes wapulse{ 0%{ transform: scale(1); opacity:0.5;} 100%{ transform: scale(1.7); opacity:0;} }
+@media (max-width:600px){ .wa-float{ right:16px; bottom:16px; width:54px; height:54px;} }
+
+/* ============ MODALS ============ */
+.modal-overlay{
+  position: fixed; inset:0; background: rgba(20,19,17,0.72); backdrop-filter: blur(4px);
+  z-index: 800; display:flex; align-items:center; justify-content:center; padding: 20px;
+  opacity:0; pointer-events:none; transition: opacity .35s var(--ease);
+}
+.modal-overlay.open{ opacity:1; pointer-events:all; }
+.modal-box{
+  background: var(--cream); border-radius: var(--radius); max-width: 480px; width:100%;
+  padding: 44px 40px; position:relative; max-height: 90vh; overflow-y:auto;
+  transform: translateY(24px) scale(0.98); transition: transform .4s var(--ease);
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,0.5);
+}
+.modal-overlay.open .modal-box{ transform: translateY(0) scale(1); }
+.modal-close{
+  position:absolute; top:20px; right:20px; width:36px; height:36px; border-radius:50%;
+  border:1px solid var(--line); display:flex; align-items:center; justify-content:center; transition: all .3s var(--ease);
+}
+.modal-close:hover{ border-color: var(--gold); background: var(--gold-soft); }
+.modal-eyebrow{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color: var(--gold); font-weight:700; margin-bottom:10px; }
+.modal-box h3{ font-size: clamp(22px,3vw,28px); margin-bottom:10px; padding-right:20px; }
+.modal-box .sub{ font-size:14px; color:#6b675e; margin-bottom: 26px; }
+.modal-box .field{ margin-bottom:16px; }
+.modal-box .btn{ width:100%; margin-top:6px; }
+
+.product-modal-box{ max-width: 780px; padding:0; overflow:hidden; }
+.pm-grid{ display:grid; grid-template-columns: 1fr 1fr; }
+@media (max-width:640px){ .pm-grid{ grid-template-columns:1fr;} }
+.pm-img{ aspect-ratio: 1/1; overflow:hidden; }
+.pm-img img{ width:100%; height:100%; object-fit:cover; }
+.pm-body{ padding: 40px; }
+.pm-body .cat{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color: var(--gold); font-weight:700; margin-bottom:10px; }
+.pm-body h3{ font-size:26px; margin-bottom:12px; }
+.pm-body p.desc{ font-size:14.5px; color:#6b675e; margin-bottom:20px; }
+.pm-specs{ list-style:none; margin-bottom:26px; }
+.pm-specs li{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); font-size:13.5px; }
+.pm-specs li span:first-child{ color:#8a867c; }
+.pm-body .btn{ width:100%; margin-bottom:10px; }
+
+/* toast */
+.toast{
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--charcoal); color: var(--cream); padding: 16px 26px; border-radius: 40px;
+  font-size:13.5px; z-index: 900; opacity:0; pointer-events:none; transition: all .4s var(--ease);
+  display:flex; align-items:center; gap:10px; box-shadow: 0 20px 50px -15px rgba(0,0,0,0.5);
+}
+.toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+.toast .dot{ width:8px; height:8px; border-radius:50%; background: #6fbf73; }
+
+/* skip link */
+.skip-link{ position:absolute; left:-999px; top:auto; background:var(--charcoal); color:var(--cream); padding:12px 20px; z-index:1000; }
+.skip-link:focus{ left:20px; top:20px; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior:auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo" aria-label="Vintage Furniture home">
+      <span class="logo-mark"><img id="headerLogoImg" src="" alt="Vintage Furniture logo" width="42" height="42"></span>
+      <span class="logo-text">
+        <span class="name">Vintage Furniture</span><br><br>
+        <span class="sub">Est. Premium Living</span>
+      </span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#categories" class="nav-link">Categories</a>
+      <a href="#products" class="nav-link">Products</a>
+      <a href="#catalogue" class="nav-link">Catalogue</a>
+      <a href="#about" class="nav-link">About Us</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn desktop-only" id="waHeaderBtn" href="#" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.44.79 3.06 1.2 4.71 1.2h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.15c-.24.68-1.4 1.33-1.93 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.28.57-.36.76-.36h.55c.18 0 .42-.07.65.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.13-.28.28-.12.55.16.28.71 1.18 1.53 1.91 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.15.26.1 1.65.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.16 1.36z"/></svg>
+      </a>
+      <button class="btn btn-outline-dark btn-sm" data-open-lead data-catalogue="Complete Furniture Catalogue">Get Catalogue</button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV ============ -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" class="mnav-link">Home</a>
+  <a href="#categories" class="mnav-link">Categories</a>
+  <a href="#products" class="mnav-link">Products</a>
+  <a href="#catalogue" class="mnav-link">Catalogue</a>
+  <a href="#about" class="mnav-link">About Us</a>
+  <a href="#contact" class="mnav-link">Contact</a>
+  <div class="mobile-cta">
+    <button class="btn btn-gold mnav-link" data-open-lead data-catalogue="Complete Furniture Catalogue">Get Catalogue</button>
+    <a id="waMobileBtn" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-inner reveal in">
+    <div class="eyebrow">Vintage Furniture</div>
+    <h1>Furniture That <em>Defines</em> Your Space.</h1>
+    <p class="sub">Premium sofas, chairs, tables and furniture solutions designed to bring comfort, elegance and personality into every space.</p>
+    <div class="hero-ctas">
+      <a href="#categories" class="btn btn-primary">Explore Collection</a>
+      <button class="btn btn-ghost" data-open-lead data-catalogue="Complete Furniture Catalogue">Download Catalogue</button>
+    </div>
+    <div class="trust-line">
+      <span>Premium Quality</span><span class="dot"></span>
+      <span>Custom Designs</span><span class="dot"></span>
+      <span>Pan-India Delivery</span>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ============ CATEGORY SECTION ============ -->
+<section id="categories">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Collections</div>
+      <h2>Explore Our Collections</h2>
+      <p>Eight curated categories, each considered down to the joinery — browse by the room you're furnishing.</p>
+    </div>
+
+    <div class="cat-grid" id="catGrid">
+      <!-- injected by JS -->
+    </div>
+
+    <div class="cat-dl-row reveal">
+      <div class="left">
+        <h4>Sofa Collection</h4>
+        <p>Our most-loved category — luxury sofas, sectionals and custom sofa sets.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#products" class="btn btn-outline-dark btn-sm" data-filter-link="Sofa">View Sofas</a>
+        <button class="btn btn-primary btn-sm" data-open-lead data-catalogue="Sofa Catalogue">Download Sofa Catalogue</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section id="products" style="background:var(--white);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Catalogue</div>
+      <h2>Featured Collection</h2>
+      <p>A closer look at pieces our clients return to again and again.</p>
+    </div>
+
+    <div class="filter-pills reveal" id="filterPills">
+      <button class="pill active" data-filter="All">All</button>
+      <button class="pill" data-filter="Sofa">Sofa</button>
+      <button class="pill" data-filter="Chair">Chairs</button>
+      <button class="pill" data-filter="Sofa Cum Bed">Sofa Cum Bed</button>
+      <button class="pill" data-filter="Coffee Table">Coffee Tables</button>
+      <button class="pill" data-filter="Dining">Dining</button>
+      <button class="pill" data-filter="Bedroom">Beds</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+
+
+<!-- ============ CUSTOM FURNITURE SPLIT ============ -->
+<section style="padding:0;">
+  <div class="split">
+    <div class="img-side">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1200&auto=format&fit=crop" alt="Custom furniture workspace with tailored joinery detail">
+    </div>
+    <div class="text-side reveal">
+      <div class="eyebrow">Bespoke</div>
+      <h2>Made For Your Space.</h2>
+      <p>Every space is different. That's why we offer customized furniture solutions designed around your dimensions, style and requirements.</p>
+      <div>
+        <button class="btn btn-gold" data-open-consult>Talk to Our Furniture Expert</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOGUE DARK SECTION ============ -->
+<section class="catalogue-dark" id="catalogue">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow" style="justify-content:center;">Downloads</div>
+      <h2>Explore Our Complete Catalogue</h2>
+      <p>Discover our latest furniture collections, designs and premium furniture solutions.</p>
+    </div>
+    <div class="cat-pdf-grid" id="pdfGrid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE ============ -->
+<section class="why-section" id="why">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto; margin-right:auto;">
+      <div class="eyebrow" style="justify-content:center;">The Vintage Standard</div>
+      <h2>Why Choose Vintage Furniture?</h2>
+    </div>
+    <div class="why-grid" id="whyGrid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" style="background:var(--white);">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <a class="about-img" href="https://www.instagram.com/vintagefurnitureindia" target="_blank" rel="noopener noreferrer"
+           aria-label="Visit Vintage Furniture on Instagram (opens in a new tab)">
+          <img loading="lazy" referrerpolicy="no-referrer" data-fallback-label="Showroom"
+               src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=1200&auto=format&fit=crop"
+               alt="Vintage Furniture showroom interior — visit us on Instagram">
+          <span class="about-img-overlay">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            <span>Follow @vintagefurnitureindia</span>
+          </span>
+        </a>
+      </div>
+      <div class="about-copy reveal">
+        <div class="eyebrow">About Us</div>
+        <h2 style="font-size:clamp(30px,4vw,42px); margin-bottom:20px;">Furniture With Character.</h2>
+        <p>Vintage Furniture is a modern furniture brand focused on creating stylish, comfortable and functional furniture for contemporary spaces. From statement sofas to complete furniture solutions, our collections are designed to combine aesthetics, comfort and everyday functionality.</p>
+        <div class="stats-grid">
+          <div class="stat"><h3 data-count="10" data-suffix="+">0</h3><p>Years Experience</p></div>
+          <div class="stat"><h3 data-count="500" data-suffix="+">0</h3><p>Designs</p></div>
+          <div class="stat"><h3 data-count="25" data-suffix="+">0</h3><p>Cities Served</p></div>
+          <div class="stat"><h3 data-count="5000" data-suffix="+">0</h3><p>Happy Customers</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow" style="justify-content:center;">Testimonials</div>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="testi-wrap reveal">
+      <div id="testiSlides"><!-- injected by JS --></div>
+      <div class="testi-nav" id="testiNav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM GRID ============ -->
+<section style="background:var(--white);">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow" style="justify-content:center;">Social</div>
+      <h2>Follow Our Latest Designs</h2>
+      <p>Follow <strong>@vintagefurniture</strong> for new arrivals, styling ideas and behind-the-scenes craft.</p>
+    </div>
+    <div class="insta-grid reveal" id="instaGrid"></div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="container reveal">
+    <div class="eyebrow" style="justify-content:center;">Let's Begin</div>
+    <h2>Ready to Upgrade Your Space?</h2>
+    <p>Explore our collection or speak with our furniture expert today.</p>
+    <div class="btns">
+      <button class="btn btn-primary" data-open-lead data-catalogue="Complete Furniture Catalogue">Download Catalogue</button>
+      <a id="waFinalBtn" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Talk on WhatsApp</a>
+      <button class="btn btn-ghost" data-open-consult>Request a Callback</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="background:var(--white);">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="reveal">
+        <div class="eyebrow">Get In Touch</div>
+        <h2 style="font-size:clamp(28px,3.6vw,38px); margin-bottom:20px;">Talk To A Furniture Consultant.</h2>
+        <p style="color:#6b675e; margin-bottom:10px;">Have a question about a piece, delivery, or a custom order? Reach out — we typically respond within a few hours.</p>
+
+        <div class="contact-info-item">
+          <div class="ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div><h4>Phone</h4><p id="contactPhone">+91 98765 43210</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+          </div>
+          <div><h4>Email</h4><p id="contactEmail">hello@vintagefurniture.in</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div><h4>Showroom</h4><p id="contactAddress">142 Linking Road, Bandra West, Mumbai 400050</p></div>
+        </div>
+        <div class="contact-info-item" style="border-bottom:none;">
+          <div class="ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div><h4>Business Hours</h4><p>Mon – Sat, 10:00 AM – 8:00 PM</p></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="cf-name">Full Name</label>
+              <input type="text" id="cf-name" name="name" placeholder="Your full name" required>
+              <span class="err-msg">Please enter your name.</span>
+            </div>
+            <div class="field">
+              <label for="cf-mobile">Mobile Number</label>
+              <input type="tel" id="cf-mobile" name="mobile" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required>
+              <span class="err-msg">Please enter a valid 10-digit mobile number.</span>
+            </div>
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input type="email" id="cf-email" name="email" placeholder="you@email.com">
+              <span class="err-msg">Please enter a valid email.</span>
+            </div>
+            <div class="field">
+              <label for="cf-location">Location</label>
+              <input type="text" id="cf-location" name="location" placeholder="City" required>
+              <span class="err-msg">Please enter your location.</span>
+            </div>
+            <div class="field">
+              <label for="cf-requirement">Requirement</label>
+              <select id="cf-requirement" name="requirement">
+                <option>Sofa</option><option>Chairs</option><option>Sofa Cum Bed</option>
+                <option>Dining Furniture</option><option>Bedroom</option><option>Wardrobes</option>
+                <option>Office Furniture</option><option>Full Home Furnishing</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" placeholder="Tell us a bit about what you're looking for..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:22px;">Submit Enquiry</button>
+          <div class="form-success" id="contactSuccess">
+            <div class="tick">✓</div>
+            <h3 style="font-size:20px; margin-bottom:8px;">Thank you!</h3>
+            <p style="color:#6b675e; font-size:14px;">Our furniture consultant will contact you shortly.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-name">Vintage Furniture</div>
+        <div class="brand-tag">"Designed for Comfort. Crafted for Life."</div>
+        <p style="font-size:13.5px; line-height:1.7; max-width:280px;">Premium furniture for homes, offices and commercial spaces — crafted with care, delivered pan-India.</p>
+        <div class="footer-social">
+          <a id="footerInstagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Vintage Furniture on Instagram (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a id="footerFacebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Vintage Furniture on Facebook (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#catalogue">Catalogue</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Categories</h5>
+        <ul id="footerCatList"></ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>Phone: <a class="footer-phone" href="tel:+919876543210">9876543210</a></li>
+          <li>WhatsApp: <a class="footer-phone" id="footerWaText" href="#">9876543210</a></li>
+          <li>Instagram: <a href="https://www.instagram.com/vintagefurnitureindia" target="_blank" rel="noopener noreferrer">@vintagefurnitureindia</a></li>
+          <li>Facebook: <a href="https://www.facebook.com/vintage_furniture_" target="_blank" rel="noopener noreferrer">@vintage_furniture_</a></li>
+          <li>Email: hello@vintagefurniture.in</li>
+          <li>142 Linking Road, Bandra West, Mumbai</li>
+          <li>Mon–Sat, 10 AM – 8 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vintage Furniture. All Rights Reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FLOAT ============ -->
+<a href="#" id="waFloat" class="wa-float" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.44.79 3.06 1.2 4.71 1.2h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.15c-.24.68-1.4 1.33-1.93 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.28.57-.36.76-.36h.55c.18 0 .42-.07.65.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.13-.28.28-.12.55.16.28.71 1.18 1.53 1.91 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.15.26.1 1.65.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.16 1.36z"/></svg>
+</a>
+
+<!-- ============ LEAD / CATALOGUE MODAL ============ -->
+<div class="modal-overlay" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+  <div class="modal-box">
+    <button class="modal-close" data-close-modal aria-label="Close">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-eyebrow" id="leadModalEyebrow">Catalogue Download</div>
+    <h3 id="leadModalTitle">Get Our Premium Catalogue</h3>
+    <p class="sub" id="leadModalSub">Enter your details to receive the complete catalogue.</p>
+
+    <form id="leadForm" novalidate>
+      <input type="hidden" id="lead-catalogue" name="catalogue" value="">
+      <input type="hidden" id="lead-source" name="source" value="">
+      <div class="field">
+        <label for="lead-name">Full Name</label>
+        <input type="text" id="lead-name" name="name" placeholder="Your full name" required>
+        <span class="err-msg">Please enter your name.</span>
+      </div>
+      <div class="field">
+        <label for="lead-mobile">Mobile Number</label>
+        <input type="tel" id="lead-mobile" name="mobile" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required>
+        <span class="err-msg">Please enter a valid 10-digit mobile number.</span>
+      </div>
+      <div class="field">
+        <label for="lead-location">Location</label>
+        <input type="text" id="lead-location" name="location" placeholder="City" required>
+        <span class="err-msg">Please enter your location.</span>
+      </div>
+      <div class="field" id="lead-requirement-wrap" style="display:none;">
+        <label for="lead-requirement">Furniture Requirement</label>
+        <textarea id="lead-requirement" name="requirement" placeholder="Tell us what you're looking for..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" id="leadSubmitBtn">Download Catalogue</button>
+      <p class="privacy-note">We respect your privacy. Your information will only be used to contact you regarding our products and services.</p>
+    </form>
+
+    <div class="form-success" id="leadSuccess">
+      <div class="tick">✓</div>
+      <h3 style="font-size:20px; margin-bottom:8px;" id="leadSuccessTitle">Thank you!</h3>
+      <p style="color:#6b675e; font-size:14px;" id="leadSuccessMsg">Your catalogue download is starting now.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRODUCT QUICK VIEW MODAL ============ -->
+<div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal-box product-modal-box">
+    <button class="modal-close" data-close-modal aria-label="Close" style="z-index:5; background:var(--white);">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="pm-grid">
+      <div class="pm-img"><img id="pmImg" src="" alt=""></div>
+      <div class="pm-body">
+        <div class="cat" id="pmCat"></div>
+        <h3 id="pmTitle"></h3>
+        <p class="desc" id="pmDesc"></p>
+        <ul class="pm-specs" id="pmSpecs"></ul>
+        <button class="btn btn-primary" id="pmEnquireWa">Enquire on WhatsApp</button>
+        <button class="btn btn-outline-dark" id="pmDownload">Download Catalogue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"><span class="dot"></span><span id="toastMsg">Saved.</span></div>
+
+<script>
+/* =====================================================================
+   LOGO — embedded as a data URI so the page is fully self-contained
+   (no broken image if this file is opened offline or moved anywhere)
+   ===================================================================== */
+const LOGO_DATA_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAFoCAYAAAD3iCaBAACP1ElEQVR42u2dd1hT59vHb8IWGcoGBQEFNyjuvfdedY+6te5R2zpa2zrrqNZRt3XUPavWvRURxK2goCB7zzAyvu8fvOf5nUMQwtBq+3yuK5ctSU6Sk/N8cz/31AEA4nA4nH8AGT8FHA6HCxCHw+ECxOFwOFyAOBwOFyAOh8PhAsThcLgAcTgcDhcgDofDBYjD4XC4AHE4HC5AHA6HwwWIw+FwAeJwOBwuQBwOhwsQh8PhcAHicDhcgDgcDhcgDofD4QLE4XC4AHE4HA4XIA6HwwWIw+FwuABxOBwuQBwOh8MFiMPhcAHicDgcLkAcDocLEIfD4XAB4nA4XIA4HA6HCxCHw+ECxOFwOFyAOBwOFyAOh8MFiMPhcLgAcTgcLkAcDofDBYjD4XAB4nA4HC5AHA6HCxCHw+FwAeJwOFyAOBwOhwsQh8PhAsThcDhcgDgcDhcgDofD4QLE4XC4AHE4HC5AHA6HwwWIw+FwAeJwOBwuQBwOhwsQh8PhcAHicDhcgDgcDocLEIfD4QLE4XA4XIA4HA4XIA6Hw+ECxOFwuABxOBwOFyAOh8MFiMPhcLgAcTgcLkAcDocLEIfD4XAB4nA4XIA4HA6HCxCHw+ECxOFwOFyAOBwOFyAOh8PhAsThcLgAcTgcDhcgDofzWaDHTwFHTHZ2NqWnp1NKSgolJSVRSkoKxcTEUEZGBsnlcoqJiaGEhASSy+WS5wEgAwMDsra2JktLSzIzMyNDQ0OysrKi8uXLk7m5OZUrV45MTEyobNmypKury082hwvQfxVBTMLCwijwZSA9e/6M3rx5Q+Hh4RQTE0OpqamUkZFBADSeq6urywQk7/1qtZpUKpXGcwwNDalMmTJkZmZGjo6OVLFiRapevTrVqFGDKlWqRI6OjmRlZUV6evyS/C+hg/yuMM6/CrVaTeHh4fTw4UN68OABPXnyhF69ekVv3ryh9PT03L24TEbm5uZkZ2dHFSpUIEdHR3JyciIbGxuytbUlAwMDMjY2JtOypmRcxpgMDQ0JgESAdHR0KCcnh9LT0yk9PZ1ycnIoLS2NoqOjKS4ujt68eUNRUVH09u1bSk5OpvT0dFKr1UREZG9vT05OTlSjRg3y9vamBg0akLu7O5mZmfEvkAsQ53MjOjqafHx86M6dO+Tr60sPHz6klJQUIiIyMDCgatWqUe3atalatWpUpUoVcnZ2JgcHB7KxsSF9ff0Cjw2ACYfkYtLRIZmscLdieno6JSQkUEREBIWEhFBQUBC9ePGCHj58SCEhIaRWq0lXV5cqVKhA9erVo5YtW1Lz5s2pevXqZGBgwL9cLkCcT9F38+jRI7p58yZdu3aNfHx8KD4+noiInJycyNPTk+rVq0d169alatWqkaurK+no6EiOkZycTDExMRQdHU2xsbEUGxtLiYmJFBERQSkpKZSZmUnJycmUkpJCSqVSIjwCxsbGZGlpSebm5mRsbEz29vZkYWFB9vb2ZGdnlyty1jZkUc5CY7uVlZVFr1+/psePHtODgAfk4+NDT58+pZSUFJLJZOTp6Unt2rWj9u3bU7169ahcuXL8i+cCxPlQ5PfViBd7ZmYmPX78mC5cuECnTp0if39/AkA2NjbUoEEDat68OTVv3pxq1Kgh2cqkp6fTu3fvKCgoiF69ekWvXr2i58+fU3h4OCUmJkq2RqVN2bJlqVy5cmRtbU2VK1emKlWqkLu7O3l4eJCLiwvZ2NhIHv/u3Tvy9/enS5cu0dWrV+n58+dEROTi4kIdO3akHj16UNOmTflWjQsQ50MKkFh4Xr58SX/99RcdOHCA/P39iYjIzc2NWrduTZ07d6bmzZuTtbU1e3xcbBw9ffaUHjx4QHfu3KHHjx9TbGwspaamarymTCajMmXKMIexqakps2hMTEyoTJkyZGJiQsbGxqSnp0d6enoEgFQqFWVmZpJcLqeMjAzKysqilJQUSk5OprS0NEpLS6PU1FQN60lsOVlZWZGzszPVr1+fGjduTJ6enuTi4sK2hNnZ2fTkyRP666+/6Ny5c+Tn50dqtZqqVKlCgwYNoj59+lCtWrW02gZyuABxikBycjJduXKFdu3aRZcvXya5XE4ODg7Url07GjBgALVo0YJMTU3ZQn3+/DnduHGDrl69Sv7+/hQZGalh1ZiampKdnR05OTlR9WrVqXqN6lS5cmWys7Mjc3NzMjczJwNDAzIyMir2+1YqlZSTk0NyuZySkpLYli4oKIgCAwMpKCiIwsPDKTY2lrKysjTeX5UqVahJkybUvn17atSoEbOQAFDAgwA6fuI4nThxgp4+fUp6enrUqlUr+vLLL6ljx45Uvnx5fuFwAeKUhDdv3tDevXtp7969FBQURMbGxtS5c2caPHgwNWvajGztbImIKC0tje7du0enTp2i27dv08uXLyW5OoaGhlSxYkXy9vamevXqkYeHB7m6upKDgwNZWFho+IM+FgqFguLj4yk8PJxevHhB/v7+5OfnR4GBgZSQkCB5bMWKFalevXrUqVMn6tSpEzk5ORFRbkrBvXv36ODBg3TgwAFKSUmhKlWq0JAhQ2jkiJHkXMmZX0hcgDhFwd/fn7Zu3UoHDx6k5ORk8vDwoCFDhlDfvn2pevXqzNK5efMmHT16lK5evUqvXr2SWDmVK1emZs2aUZMmTcjLy4s8PDw+C1+JQqGgiIgIevDgAd29e5du3bpFjx8/lgiqra0ttWrVinr27EkdOnQgS0tLIiIKCQmhQ4cO0d69e+nZs2dkbW1NgwcPptGjR1OtWrX4hfUJ+hk4nxC3bt3CkCFDoK+vDyJCy5YtsW/fPqSmprLHBAQEYOHChfD29oauri6ICEQEQ0NDNGrUCN988w0uXryIxMTEfF9DrVZDrVZ/NudEoVDg4cOHWLduHfr37w87Ozv2mYkIbm5umDZtGm7fvs2eI5fLcfToUbRv3x5EBGNjY4wbNw4PHz7kF9knBBegTwQ/Pz8MGzYMMpkMOjo66NmzJ86ePQuVSgUASE1NxfHjx9GnTx+YmJiwxaenp4cGDRrgu+++g4+PDzLlmf/6cxUaGootW7agd+/esLGxYedCX18fXbp0wZEjR5CWlsYe//fff6N79+5MiCZOnIhnz57xi44LEOfFixcYM2YMDAwMQETo3r07bt68ye6PjIjEL7/8gtq1a0Mmk7HF5uLiggkTJuDGjRvIysp6r6Xzbyc4OBgrVqyAl5cXdGQ67Px4enri119/RXR0NHvs9evXmRCZmZlh/vz5iIqK4hchF6D/HrGxsVi0aBHKlSsHIkLXrl1x+fJlycJatGgRXFxc2KIyMDBAy5YtsWPHDsnC4gBpaWn4+++/MXjwYHZOBaFevHgxwsLC2GMvXbqENm3agIhQqVIl/Pbbb8jIyOAnkQvQvx+VSoW9e/eiSpUqICLUq1cPp06eYve/e/cOX3/9Nezt7dkiMjMzw8CBA3HlyhXk5OT856ycovL48WNMmTIF5cuXZ+ewYsWKWLRoEWKiYwAASqUS+/btQ7Vq1UBEaNy4Ma5du8ZPHhegfy9PnjxBv379QESwt7fH+vXrkZ6eDgCIjo7GwoUL4eTkxBaNjY0NZsyYoeE4/RhO5KysLCQnJyMkJAT37t3D9evXERAQgJSUlHwff/bsWSxZsgT79++Hn5+fhjgqlUrmz/pYPH/+HLNmzZL4idzd3bFixQrmoE9MTMSPP/4IMzMz6OrqYvLkyQgPD+cXKxegfw/Z2dlYvXo1+0UeN24c3rx5w+7bvHkzs4iICFZWVpg5cyaCgoI++HtLSUmRRMvOnz+Pdu3aoX79+nBzc0PNmjXRsmVLVKtWDYaGhqhRowb27NmjcZwrV67Ay8uLCefTp08l9/v6+qJbt24YNmwYpk2bhtOnT7P7MjNL33EuFr/AwEDMnDlTYlXWrFkTe/bsYaL45MkT9OnTh0XVDh48yC9cLkCfP/fv30eHDh2YY/Ts2bPsvqtXr6JVq1ZsUZQtWxbjxo3DixcvPuh7ioqKwm+//Ybx48ejfv36OHToELsvJiYGq1atgo5OrkN3x44dyM7ORmJiIiZNmsQiSdevX9c47o4dO9hn6du3L5RKJbsvIyMDmzZtAhGhT58+8PHxYfd988036N69O5YvX44LFy4gNDQUCoWixAKU11J88eIFxo4dK4kidurUCTdu3GCP2bt3LypVqgQiwsiRI/H27Vt+EXMB+vxQKpXYuHEjzMzMoKenh7lz5yIpMQkAEBERgWnTpqFMmTIgIujq6qJPnz64d+9eqft2srKy8PLFS4nTOigoCEOHDoW+vj6mTp2qsdijo6PZtmXfvn3s73FxcWyLOHXqVI3XWr16NctL0tfXl4gtAPj7+8PR0ZFZfwLh4eHMetLV00XHjh0RHBwMAEhISEBERESpfje3bt1C586dWVTRxMQEM2fOZBGx8PBwjBgxAkQEV1dXjc/B4QL0SfPu3Tt88cUXzNS/dOkSu+/QoUOS7VadOnVw7NgxiX+kpOKTkJCAQ4cOYcb0GWjSpAmqVa2GO3fuaBx75MiRmDlzpsbzY2JimNBs3LiR/V2lUqFFixYgInzxxRcaz5sxYwb69u2LOnXqgIjg7e2N5ORkyfauevXqSEpK0tii1q9fH0SEEcNHICEhgVlPX3/9NRwcHDBz5kzcu3evxJaR+AfiwIEDzAlNRPDw8MCRI0fYYw4ePAhHR0fo6urim2++Yf46DhegT5bLly/D3d0dRISJEyciLi4OQG7ynJBoSEQoV64cfvzxR+Z/KanoiBemv78/OnfuzBbWxIkTJa8h/Lt//340btwY2dnZkmPJ5XLUrl0bRIRly5axvycnJ6Nq1aogInz//fca76Fv37748ccf8ddffzFLaPXq1ez+P/74A97e3hqRvGfPnsHc3Bw6Ojo4evSoRMgdHR3RqFEjDB8+HLVq1UKbNm2wbt26UtsaxcTEYPbs2cwa1dPTw+jRo5nF+Pr1a/To0QNEhDZt2uDVq1f8IucC9OmhVqvx22+/wcjICCYmJti6dSu779ixY3Bzc2OC0KpVK9y9e1fya1xcAQoPD8fKlSvRoUMHyeJQKpUs16Vz585QqVQafpHw8HBUrVpVw2GsVCrRvHlzEBEWLFgAAMjJycGCBQtARKhataqGAKhUKjRp0gQ7d+4EAHTr1o2Fv4Xt1IYNG9CiRQuNz/rnn3+CiGBhYSHxfx06dAgDBw5klsft27ehp6fHjtuvbz8cPHjwvZG5ov5wNGjQgH1H1atXx/nz59k2duHChZDJZHBxccHFixdLfavMBYhTbFJSUjBhwgS2pbp16xazGKZPn87quiwsLPDjjz+yMgGxIBTlQlYoFLh27RrGjRsHNzc3Jm6TJk2SHGvFihUsKhUaGip5TUE0OnXqhE2bNmmIaadOndjnGTduHJo1awYiQuvWrfONzmVkZKB27dps0fr5+cHMzExigS1duhSDBw/WeO5XX30FIkL9+vUlWd3paemSbc+vv/4KIoKpqSn279+Pn376CXZ2dqhevTquXLlS4u8xMTER8+bNg7GxMXO2L1q0CFmZue/p9OnTqFSpEoyMjPDbb7/xC58L0D9PaGgoi3J98cUXiI2NBQA8evSIWRHC4hKEqbjExsZi9+7daN26NWxtbTFy5Ehcu3YNaWlpuHjxIho3boznz5+zx1+/fh16enqQyWT466+/8j3mN998g379+mn8fdiwYcwJu3jxYlSuXBlEhNq1a+NNyJt8z4O7u7vEgpk4cSITjICAAEyfPh1fffWVhv+nbt2673VsC2RmZqJhw4YgIrRr1475zHbu3AkDAwPcv38fABASEoJHjx6VyEK5ePEi82MREXr16sVyg16+fMn8VTNnzoRcLueLgAvQP0NAQABq1qwJIsJ3333HfBvHjh2Do6Mji3BNnDgR8fHxJTLZHz16hHr16rHweOvWrTUeEx0djbS0NPYaMTExcHZ2BhFh0aJF+R735MmTcHd313AMCxZdixYtAORGjiwsLEBE6NChg4ZD1s/PD+7u7kyABR+OENIeNGgQBg0apOE7CgoKYsf9888/C9wiCZak2GK7desWmjVrxiyna9euoUqVKpgzZ45GtK0oxMXFMREmItSqVYtV28fFxaFXr14gIvTr1w8JCQl8MXAB+rhcuXIFjo6OMDIyYv4etVqNpUuXMhPexsaG+USELU9xBSg1NRVPnz7Fd99+J7EqBIKDg9kiFDubheS6jh07SvJyxD4k50rOLEom8PXXX7MontAKRNgCERG+/fZbyeMPHjyI2rVrayQV/vbbb6yOzdTUVCOJ8ciRIywULrZc8jJlyhQQERwdHSWZymFhYZIweXZ2Nry9vVlC588//1xsK0WhUGDdunWstqxcuXLYvHkzs8imTp3KfHo8e5oL0Efj2LFjMDMzg6WlJcvoTUtLw5gxY9gCrVevHnx9fTV8PSUlPj6e+XzmzZvH/t6jRw+WsyN+rY0bNzIxfPfuXb6LrFGjRti+fbvk76tWrQIRoXLlyszayc7OZqUkRkZG2L17NzIyMpCVlYVZs2ahXr16QJ6PmJaWhkaNGrHz8vfff+crdDVq1JD0PBKTlJTEIoujRo3S+Ixidu/ezSylgQMHYvXq1RrWXVG5fv06qlevDiKCjo4Ovv32W7YFXLt2LWQyGerWrYuXL1/yxcEF6MOyZ88eGBsbw9HRkRUvhoaGomvXrmyRfTHgf76gklg97+Pbb79lJQMJCQkIeBAAGxsbNGjQAFlZWZLFGRAQACMjIxARDh8+rHEspVIJb29vSelBRkYGpk+fzsLS33//PfMtvXv3jvlHTE1NMWnSJEycOBHW1tYwNTXFl19+yVIPhPdw9uxZ6OrqQk9PDw8ePJC8ftOmTXPzf0aMeO/nPXLkCGQyGXR1dXHhwgUNARJvOQWhatiwocY2MTMzs9gNyUJCQlhUUciSFgRz165dMDAwgLu7u8Qq5XABKlWEX1cPDw+2kJ4+fcqcqDo6OpgzZw7Lq/lQRaNBQUGsrqx58+Zwd3dHnz594Obmhh07dkgem56ezt5fly5dNBL5Dh48CA8PD0RGRrK/LV26FNWrV0fz5s0xYMAAjBo1SlKu8O7dO1y8eBH37t1DWFgY3r59i+fPn+PmzZs4fvy4xJIRzsH48ePh5ubG/DI+Pj6YNm0a64Mk3qqKUalU6Nu3L4gIXl5e+bbNEM7x/PnzQUSQyWQ4efKkpl8nNg5NmjTB4MGD8eTJE63Pt3D8xMREliEttFARqusPHTqEMmXKwNnZmTnEOVyASo0dO3ZAT08P1atXZ9aAr68viw4ZGhpi7dq1xTr2vn37MGnSpCL1pBk4cCDbCgmh71u3buW78Pbu3csSAwcOHIhTp07h2LFjmDhxIipXriypBVOr1UhMTERSUlK+PqPikpWVhaioKHbM69evY/jw4fDy8oKxsTF69eqVb3OwN2/ewMrKCkSEH3744b3Hf/r0KRPlnj17IicnJ1/xnzBhAgwNDdGkSRM8fvy4WH6hefPmsW1eq1atmKieOHECZmZmcHJykpTVcLgAlYg/dv8BfX19uLu7s1aePj4+rFmYhYUF/vjjjyIfNy0tDbNmzWK/qNOnT9fIEn4fZ8+ehZ6eHvT09AqvVVLnCqinpyfMzc1ha2sLb29vTJw4EU8eP/lHz21GRgYePnyIrVu3SnxU2dnZePToEaZNmwYigrm5+XutFrVajeHDh7PvQrBO8/renj9/Djs7Oxw+fBjx8fFIT08vtoW6fv16VtTq5eXFcqPOnDkDU1NTVKxYEf7+/nzxcAEqGSdOnICRkRHc3NxYlObatWsszG5tbV2sYsUnT56w7dO2bdtw8OBBdO/eHadOndLq+ZmZmWjcuDGICD169NDKWklNTcWbN28QGhr6ydc1RUREoFOnTqxEol69eholIwKXLl2CoaEhy815HyNGjECvXr00/n7r1i389ttvRe5XtHv3biZCNWvWZE7oEydOwNjYGO7u7iw7nWdMcwEqMpcvX4a5uTns7e3Zvv7WrVtsKoOdnR2uXr1arC2Xg4MDBg8ejJiYGA2R0PZiXb9+PWvjwbYT6s//Yler1VCpVEhLS4Ovry8WLFgAL08vSWGsmLFjx4KI4ODggJCQkHwfc+fOHTg6OuYb6g8MDIS9vT3GjBlT5IjZnj17mEhWr14dgYGBAIADBw7AyMgIXl5eknawHC5AWvHw4UPY29vD0tKSNYl/8OABS6yzs7OTOGa1ISoqCmPGjIGuri5kMhmznNRqNTIyMnD+/Pki+V3evXuHihUrsuzgZcuWlXrrin9KgPKKaEJCAt69e6dxn0qlYj2VJk2alO/xcnJy0KFDB5aFnffYZ86cgbm5OWvNWtRw+oEDB1jZidgS2r17N2QyGVq2bMmSFbklxAVIq4Vdq1YtGBkZ4cyZMwByK7aFSnB7e/sii49woXbo0IFZUB4eHszvkZmZiSZNmuCXX37R+ngKhQKtW7dmCXrTpk3TsKg+dxHKm8aQV4DUajWrVs8bART466+/YG9vz/w04uff973Pvo/y5cujW7duqFq1ar4N1wri0KFDMDU1ZW1IhNo7IZ9q4MCBGomiHC5A+fpJ2rZtC5lMxpLzwsPDWSjbyspK0t+nqIsKAI4fP858Fl8MyO2rExMTg5o1a0ImkzHRK4zr16+jYcOG+OWXX1gE6XMbOqitEBVUuCtU048fP17j+XK5HA0bNpQkbQq8efOGJRgaGxuzQMKCBQtQrlw5yXgkbdixYwdLK2jRogXi43LLb+bOnQsiwtdff80XWB74aGYRKpWKJkyYQNu2baPFixfTggULKC0tjfr370/nz58nExMT2rt3L/Xq1YvUajXp6OgUe6b6okWLaPHixURENGXKFPL39yc9PT1q06YNJScn0+rVqykxIZFWrV5F33zzDZmammocQy6Xk0qlYveJv8qSznrPycmhxMRESkpMoqjoKIqKiqLk5GSKjY2lpKQkysrKYq8PgGQyGRkaGpKRkRFZW1uTnZ0dWVhYkI2NDVlbW5O1tTVZWlqSoaFhqX9varWaFi5cSKtXr6ZZs2bRlClTyMbGhlJSUmjBggV08+ZNunz5MpUvX54AkI6ODqWkpFDfvn3p8uXLRES0du1amjZtGhERhYaGUo0aNahatWp09epVKlu2rNbvZf369TRz5kxSKpXUo0cP2r9/PxkYGNDo0aNpz5499Pvvv9O4ceP4YuOjmTVZuXIly3IVpjgIDk5dXV1s2LChQD9FXk6cOCHpHZP3l1mcPd2jR4//lTxkZUOtVkMul6NevXoF5r+8z1IoqpURGxuLmzdvYu3atRg+fDgaNmwIZ2dntq0o7k0mk8HExAT29vbw9vbGyJEjsX79ely7dq3UhwIeOXIE9erVQ9WqVdG2bVt4eXmhZcuWGv2OcrJzMHLkSPb+vv76a8l5e/z4MUxNTWFsbKyRua0NP/30E/v848ePh1qtRmpqKpo2bQpjY2PJ/De+BeMAyG0XamRkhGbNmrFIyNKlS9mFJFRxa7vQQ0JC4OnpCRMTE1Yvlvc5b9++Ze1Zvby8WDay+HG9e/eGgYGBRrFoSUlLS8OdO3ewePFidOzYEZUqVWLJdXlvxsbGsLa2hpOTEzw9PdG8eXO0b98e3bt3R9++fdGvXz/06NEDHTp0QJs2bVCvXj24uLjAzs5O0gBefNPT04OTkxO6du2K5cuXw9/fv1SGA8rlcty8eRP79+/HlStX8h1V/c0337D3YWhoiCVLlrDznZOTw6rgra2t8fr16/duBd+HUqnEuHHjmMCtXLkSQG7qhZ2tHSpXrsx8RFyAOAgJCYGzszPs7OzYr+WxY8dYDdWwYcM0yisKugg3b94MZ2dnNG7cGO3bt4eDgwPOnTuXrwPy7NmzrHp+wIABklyX+/fvw9raGl5eXqywtaSL8+LFi5gxYwY8PT1Zd0GxKFSoUAFt2rTBpEmTsGbNGpw4cQL379/HmzdvEBcXB7lcXqiFlZ2djYSEBISHhyMgIABnzpzBpk2bMGvWLHTu3BkuLi4aYmdsbIx69eph+vTpuHbt2ntzfkrKpk2bWFZ4nz598Mcff8DU1BT9+vXDjh07WC9voZGakBtUkCP8fb7Ejh07MpE7duwYs4r19PTQvXv3947U5gL0HyIrKwtdunSBTCZjSYDPnz9n4e1GjRpJiisLE6DffvsNrq6uOH36NKu78vX1ZRnU+TmlFy5cKLG01Go19u/fDwcHB4wdO5a9fnEJDAzE0qVLUa9ePcl8eSF3plevXli5ciVu3LiB6OjoD+7EjouLg4+PDzZs2IDBgwdL2tUKC7Zhw4b4+eefS6XCPD09HV999RUmTpyIsmXLssTG2NhYyQQQYbtpbGyMkSNHavTrfvjwIVauXKn1+QkNDYWHhweLUgqZ3IsXLwYR4aeffuIC9F8/AcuWLZNEKFJTU1leiZ2dHbtotInGvHr1ChUqVGDWzvv8LWvWrGGCJPh6unTpwsYwd+7cGRUqVMCWLVuK9KsrRqVS4fr16xg1apRkRLEwHXT8+PE4cuRIqfthikNiYiLOnTuHqVOnsqiUcCtXrhzGjh2LmzdvFnuyqkKhwN69e1m43dXVlVm6N2/ehL6+PgwMDHDy5EncuHFDUtEuPu+PHj2Cubk51q1bp/Vr37hxgzVca9GiBZKTk5GZmYnOnTvD0NCwVFrJcgH6TPHx8YGxsTFatGjB+jQL/WkMDAwK7NCXH99//z2qVKnCGmDlFSqVSoXvvvsORkZGrCm9sKiCgoLY5E5PT09JHVFRxEehUODcuXPo1KmTZJtjZWWFfv364dChQ+/N9v0UwvcpKSk4efIkBg4cCGtra4lV1KlTJ5w9e7bYQhQYGIhmzZqhdevWzN8kDFO0srKS+GXyfneRkZHo3r07m3kmHt9TGJs3b2adLIVSkeDgYNjZ2aFatWqSmW1cgP4jJCUloV69eihfvjyzco4ePcryc6ZPn17kY3bt2hV2dnbsghJfwGlpaaz5OhGhSZMmkqTB4OBgVKhQAYMHD5a0NS0Kly5dQseOHSXC4+HhgcWLF3+UMc+lzatXr/DTTz9JrCJ9fX307Nmz2P214+PjMWPGDFajNXv2bJbB/L76uOfPn6NevXqSiRnOzs5al+Go1Wr23RsZGeH48eMAchNTC8rg5gL0L0aoQl+zZg2A3GRDISLVuHFjyUA9bRFmce3evVtDgB4/foy5c+dizpw5zLndtm1bFvn666+/sGDBAomzW1tevHiBQYMGsSQ4oXn8li1bWC9q4ZgfokHahyYhIQHbtm1DrVq12OcrU6YMRo4cWSJhFU//6N27d76PuXv3LmtyRkQYM2YMEhISsHHjRri6urIavMKs1OTkZFY8XLlyZZYBP3LkSOjo6Gh0iuQC9C/m1q1b0NfXR5cuXZCVlQWFQoFBgwaxdHw/P79iHVf4NXV3d2dFkfldmDt27GDh6Y4dO2r88morEImJiVi0aBFzogrbt507dzIHat7jfgjx+VjZ10lJSdi4cSMriRGc6GvXri1W1CwjI4NZV3l7XAO5eUW2trbMQb18+XJJrd6sWbNQp04drevvfH19mT9u2LBhUKvViIqKgqurK2rVqvWfbG7/nxMguVyO5s2bw8LCglVG79mzh0WHxJM8i8rdu3eZddO6dWu2xcrPab1mzRrIZDKsX7++WI2/Ll68KNkWODg4YOnSpZKL+J+0dkr7dcXHi4mJwYIFC1ijMmH4Yn5+s4Leh0qlwvbt21lrWTEbN26U5DA1aNBAo5vk27dvoa+vj5EjR2rtl1q9ejVLbD1w4AAA4PChwyAizJ07lwvQvx0h6rVixQoAuX1nXF1dQUQlzs1QqVSsMZYQ9RBvEcSLYevWrfDw8HhvI/aCrIC5c+eyFhCGhob48ssv2fTRf8Iy+dDi877P8ujRI/Tt05c5eMuVK4fVq1dLij61eS9Xr17F4MGDcevWLSQnJ2Px4sXsmNbW1ti4cSPq16+PiRMnwt/fH0eOHIFarcaWLVtgZ2eHCxcuaP1aWVlZbKvu6urKtmJDhgz5IAmnXIA+IV6/fg0bGxvUr1+fRb0mT57Mtl7FadGZl3fv3rGxMEQEFxcXHDx4UJLle+3aNdjb27MRL9ri7+/PmrgL2y1xM7TSXvipqak4f/48tmzZUuSShMzMTBw8eBB79+4tlfP6PpFTqVTYs2cPXF1c2Xnp2bOnZAusDenp6RgwYADc3d1ZoqKzszPrenDx4kXo6enBzMwM8+fPh1qtxoEDB9hggqKI/bNnz1iEb/To0VCpVHj58iUsLCzQpk0brbticgH6zBg9erRkNMylS5fYlkmwiEpjUbx69UoyikZHR4f9gnbv3h1GRkYYOXKkhklfEAcPHpT4ekaOHCmJlpW2+Ny5cwcNGzZk2dL29vZsMF9hnz8rK4vV0AkN04YPH/5BW4UEBwezthyCH66ozeLCwsJY14PatWtLWsAK+TxCPWBJz7ewFdPT02NRseXLloOIJBNKuAD9S7hz5w709fUxaNAgqFQqpKamokmTJiwkrk2LUpVKhaNHj+LGjRuFbp0SEhLwzTffwMHBQZJYZ2tri5UrV2q91cvJycHChQtZeoCtrS127txZ7FwYbYVU2Erq6Oiw7YiTkxN8fHwKfG52drZEfMSZ10Lz/A9FdnY2Vq5cybKdLSwsNOadFSaeL168gIuLC1atWiX5u4+PD06cOFFqgp+RnsGs2Tp16iA1NRUpKSmoVasWqlatmm8QgQvQZ4pSqUSPHj1gbm7OUvtX/bKKJRxquzBOnToFPT096Ovro0aNGhg1ahT27t2L4ODg9wrC27dvceLECezcuRPHjx+XjL8pjLS0NMl44CaNm2hk6X4o3rx5g2bNmjEREYSkUqVK7xUhhULBtrRi8dLV1cXatWs/qGiKuXTpEgud6+npYcGCBczafN85E2+hrl+//t6mZKU5ZPL69evMlyekgxw+nOuQXr58+Qf/jrkAfSQuXLjAZnYJfhonJycQEQYPHqz1lyyOlolvVlZWaNOmDebPn4+zZ88WutXQ5vViY2PZ/HGhULWgqNqHIDQ0lImQ0EZWGIiYd+KDQqHAzJkzNawmPT29EkUWi0tgYKDEXzZhwoQiBRi2b9+OSpUq4dixY3j48CF++OEHjcr40kComndyckJYWBgUCgXatm373km2XIA+M3JyctCqVSvY2dmxL1ToUGdlZZVvkWhBwjFz5kzo6+ujT58+qFOnDtsaiX/1K1asiL59+2LNmjU4efIkFi5cWKTExvDwcNZqlYgwa9YstniE0PqHFiDBWgl/Fy6xhARhqVy5MktjkMvlmDFjBvv8glDJZDIsW7bso3/n4kmpffr0YedxxIgRRfoehL4+enp66NGjR27dnBpateM4ceJEgdt04fnBwcFswsq0adMAAFeuXIFMJsOCBQu4AH3uHD9+HESE+fPnA8h1EAsRCCHvoigLWS6Xo3Pnzhg7dizS09Nx584dfP/992jdurWGGAm30aNHa+1wDg0NZQ5sfX19ZornJz7FEaCUlJQiLWJBEIUsXrF1U7VqVQQFBeHmzZvsb4JIyWQy/Pjjj8Xy45RGXyDx9yXeFvbu3Vvrc6BSqTBx4kRMmzZNI7Rf2LmvW7eu1paf0HeqfPnyePnyJdRqNfr16wdLS8t80yu4AH0mKBQKtG/fHtbW1qzQULgYK1SowCyioi7ksLAwVK1aVdJA/smTJ7Czs8OcOXMwdOhQlltUr149rR2KcXFxaNGiBfNN/frrr/n6KIrD27dv8dVXX6FKlSrYtGlTsXxCQoRI7BOqVq0anj17hh9//FFi+Xz//feAumi+quTkZAwYMAB16tTBvn37ihQlLEhEFQoFm3VPRBgyZAgrGNbmGirKeY+MjMSMGTNgaGiISpUqaZUlHR8fz3xWEyZMAJAbNJHJZPn2suYC9Jlw8eJFyGQylmb/9OlTlCtXDkSEJUuWlGhh37hxA9bW1jhyODcprWfPnmzsC5Cbdu/o6Fho6FogPT0dPXv2ZJaPMAOrpBaPcDE7OztLKsvfN0GiIIKDg1G/fn0mMkK+TO3atREWFoaff/4Zenp6rMVpUc5vamqqZLuko6OD4cOHs3yt4gqQWISmTJkiaZVaUoETk5mZid9//52N6tbW+hXenxCWt7KyYlZQt27dYG1t/a+eK/avFSCVSoUePXpI2ixMnDiROfzya3+a3y9yQXVhW7ZsgaOjI4YOHYo2bdpIFktERATL7yhsAebk5GDUqFHM3yBEREpDgBQKBW7fvs2abQlWSpkyZbBnz54iWxPBwcFsi6irq8tEqEGDBnjx4gWuXLlS5ILapKQk5nAXW1cuLi6lmjuUV4S++eabUjnulStXJD47mUyGYcOG4e+//8acOXMKrPESzlFcXByrcRN8QZcvX5a0A+YC9Bnx4MED6OvrY/LkybkL53Uwqx0SnHuFLezffvsNBgYG6NevHy5dupRvGFm4oAWxyU8IC1uIixYtYhdvaToe161bh06dOiEuLg6nTp2ChYUFC4sTEUxMTFir0KKIUHh4OBo0aKARHfP09MTbt2+L7JPq27evhn/Jzc0NAQEBCA8PR58+ffDXX38Va7ucn6UycOBA9t6Lko2e97XDw8MxdepU1lKXiFC3bl0cPnxY6/cpvv7WrVvHrCAhtaN9+/Zwc3P71xaq/msFaMqUKdDV1WU5K4Kjz8rKSjKg7n0ClJKSgurVq6NGjRro2rUrRo0ala/fICMjAx07dmRNrnJycth4ZW2slqNHj7I2GgMHDiy1bcGxY8eYU7xt27ZITk7GyZMnmSUkLPTy5cu/t2l+fqxcuRKbN29GZGQks4TEVkudOnW0bqOamprKejCLI2zOzs4ICAhAdHQ0C6WXL1++xImMwmeLjY1F8+bNWZW7tlMqVCoVDh48iIcPH2Lr1q2S7ZatrS1++umnfJu9KRQKrRzrkZGRrBWwMAnlxIkTICL8/vvvXIA+FyIiImBjY4Nu3bpBpVIhLi6O9fqZPXu2VlubLVu2oHbt2qzcoaCK9bCwMLi7u2PQoEEYOHAgDh06pNWCfvnyJbvgmjdvLundUxLCw8NZBrZg7bRv3x4pKSk4ePAgq/IWFryVlZVkTHRB4qOjowN9fX3s2bMH4eHhrO5N7BPy8vJC4MvAAt+jOMlSHLp3cnKCv78/oqKiWORNXF5R0gxhcbmMcE24u7tr7WdZuHChpEpeT08PAwcOlKRz5D2HAQEBGDVqlFY1Xt9++y3bfgpDADw8PODt7a2145wL0D/M+vXrQUQ4efIkAGDXrl2sJul9PZ7zWj9Vq1YtUgTi6tWrkMlkqFu3rqSZ+fsWtLj3tJOTU6k0XxcvbqG/kXiL1KlTJ6Snp2Pfvn3MOhLus7S0LLCX9fr16yWdFo2MjHD48GGEhoaytiCCABERatWq9d5mYenp6ez9icWnYsWKTHyELZ7YMho8eHCpLsJLly6xso2+fftqJRCJiYmsh1CDBg1w+vTpAidmZGZmYsuWLTAzMyu0jAXIbc0r9AwSfHRLliwBERV5XDQXoH8AuVwOLy8vuLu7IyUlhe2jheF/2pQDCH2CLSwsMHz4cK0alMXGxqJSpUoSX0V+AiS8vuD3MTAwwNGjR0vFv5F3azh06FCNnKRu3bohIyMDu3bt0hAhKyurfLcjgi8sryAsXLiQOaY9PT01/DheXl548eLFe8VRbIVVqFAB9+/fR0xMDNvaiY81YMCAEkXE3odQAEpEWLt2rVbPOXLkCGxsbFjFfX5ERUVh3bp1aNCgATu/s2bN0ur4wvfWsWNHKJVKvHz5EmXKlMHo0aO5AH3q3LhxQ+LM9fPzQ5kyZSCTySTFhAU5KYUiVeFmZmaGIUOGsEby7/tl3LZtm1a/ojdv3mS/vOLQfWmTlpbGHK7iW9++fZGdnY3t27dLhEUYHyOe1PDbb7/lm2A5c+ZMZGdnM9F8+fIla5maN09IyJjOzs6W9EsSHmNnZwcfHx/Exsaycy8Wuv79+7PkwdLO/s7OzmbN5suXL8/ajhT0Ojk5Ofjpp5/ybSb/7NkzzJkzBx4eHmjevDlGjRrFzrG20azLly/DwMAABgYGuH37NtRqNXr16gUrKyutuy9yAfqHmD59OgwMDPDw4cPcPfU337JcFW2afx04cAA1atTAyZMnMXLkSMloYhMTEwwZMgQ3b94skWXSsmVLZiEUtwF9UURIyK8Rb3cGDx6M7Oxs/Pbbb5IEQrElsHnz5nynpc6aNUtS3Cks1ufPn0tESAj3X716FVlZWZg0aZKG5WNvb4+bN28iNjaWOZzF73PAgAHse/tQ5SevX79mvrguXbponUZw7949ZGdlQ6lQ4uLFi+jfvz8qVKiAPn364Ny5c0hKSmLWd5UqVbROKRBGchMRq188duwYiAjbtm3jAvSpkpSUBCcnJ7Rs2RIKhQIpKSmoUaMGiAjfffddoc/PyclBy5YtmaMayE3i++KLLySOR2NjYwwYMACXL19GTk4Odu7cqZUTFwBWrVrFkgE/ViPypKQk1itHbJ0IIrRmzRrmv1m4cCHUajV27drFKrXFW6GZM2cWGKl79uwZy2cpW7Ys9u/fD4VCgQkTJkiER4gc3bxxEzExMRLLR3h//fr10xCfD1X/tm3bNva62iRpKpVK9OvXD7169ULLli3h5uaGcePGSaxkIblQJpMVKedK7PepVasW5HI54uPjUbFiRbRp04YFRP4NlfL/KgE6c+YMiIiVGhw/fhy6urooW7Ys2wYUhFA3JuzVxV/w7du3MWDAAEnOh6GhIZo2bQp7e3tJZ7z3ERwczGZ/ffnllx+lqFQ4dnx8PLp27aqxvRk5ciRycnKwZs0atkXYsWMHa9QmiI+Ojo7E8imIgIAAeHp64o8//oBarWb9gcRCZmNjg2vXriEmJoZFu8Tvq0/vPkx8PkYBbk5ODtuKeXh4aGWtCImCY8eO1YiiPXr0CJaWlmwLWdQuh69evUK5cuUgk8lY+sHYsWNhYGAgGWrJBegTYty4cTA1NWXOwS9HfQkiYhZRYV/ajRs3ULNmTVhYWLCIRd7H3759G/3795cIUd++fSWlB+8TAWELUrFiRbx586bY2wq1Wo07d+5o5ZQVRvEAudm2wrxysTUybtw49h727t3LLB+xIEybNq1IzfMTExORk5PDss/F4mNra4vr168jNjY23yLX7t27a0QSCxOgsLCwIreNzcuDBw9gZmamdZa0QqFAjx49cPHiRQ0xE8pqxMMPBMvJ399fqykewjHGjRsHIDdqJ94icwH6BLdf7du3h1qtRmJiIivwE+q+tCEuLg5z5swptJPejRs30LhxY8lMp4IWyP3799nFLbSoKM6vulqtxuLFi6Gvr49hw4YhMzOzSCIUGxuLNm3aSHw6gp9h7969khwhQRBmzJyhIabaLM4xY8Zo+HTs7Oxw69YtJCQksGRA8barU6dOSEpMeq/45Pf6ISEh8Pb2Rrly5XDq1KkSXUdz5sxhaQl5I3j5ERoaitjYWMl727ZtGzt3eVM5FAoF6tati0uXLhV67C1btrDm9YmJiUhLTYOLiwtat25drEkqXIA+IGfPngURsVaa586dg66uLkxNTSW9fbVFmy9469ataNGiBXJycgpcICqVCv3792dRoeImHCqVSixevFiSbzNmzBhkZ2VrJULCe4uIiGA+F2G7uW/fPo0ERfH9Dx8+lDTAL2w7I3QdEIuPpaUlbty4geTkZJYDJRafDh06IC4urkjn5O3bt5LxRJaWljhz5kyxr6OQkBCWxDl27Ngib3VDgkNY4a+Xl5ckM/r58+fMFzZ06NBCj/nmzRtYWlpCR0eHCeu4ceNgZGSEwMBALkCfEkKjMEFshFG44u3X+8jKysK9e/eK3DL09avXLNpWkGXg7+/PtjVbtmwp9meUy+WsGl1XV1eyhSrqYL5Xr16xfjWHDx9m4iPedglzzF88f4EqVarAzMys0MWdk5PD6uPE4mNjY4Mrl68gMTERbdu01bi/devWRY4Ivnv3Dg0bNtSw2Eqa2iA0IjM3Ny9SwzqVSsVynAwNDVli56VLlzB48GA4OTmha9eumDVrFho1alRoe16VSsX8dsJnEvyUwvRdLkCfAFlZWfDy8mLD49LT01G7dm0QkVZNsR49eoTatWsjOiq6RI7e990nVLrXrVu3yHPABKKjoxESEoIXL17Aw8NDQywmTpwoaZqlLfv372dbQ/EiFnw+jx8/lsxmt7GxeW/GdHZ2dr6Wj52dHa5du4bExESWgqCrq8smbnTp0kWy7dJWfPLr1NivXz/WKC6/uixtENdkFWVY4MGDB9lnatmyJXbt2oXWrVujSuUqmDFjhiShNSQkRKus7pUrV7Iau8zMTMTExMDKygojR47kAvSp8PjxY+jp6THHoa+vL4yNjaGrq6vVaJbdu3eDiFC/fn388MMP+PvvvxEeHl5q701Y4MW1ftLT09G5c2e4ubnh2bNnePHiBfNviRffhAkTimQJ7dmzh1k+Yotq2tRp7DFCWYu4F7alpaVGCkFOdg6mTp2qIS529na4efMmkpKSmPiIK/J79uyJlJQUXLt2jRVsFiZCkZGRkpwh4X337t0bWVlZOHHiBMqVK4fp06cX+3sTMtUrVKig1SCBiIgIVlsmWE/NmjXDypUrJT9s4q2wNmJ779496Ovrw8TEhFn37dq1g7u7OzLSM7gAfQps3bpVMu9r7dq1zHlXWBsDtVqNwYMHo2fPnpg9ezaaNGkCJycn2Nvbo1WrVpg3bx6OHDmCwMBArRy+eRH6T7u6uhY76XDNmjXswq5cuTICAwPx7NkzuLi4aIjQV199pVXId8+ePWxbqKenx54/ZcoUqNVqBAYGsimj3333nUbkzNramkV/srOzWYRPXJRqY2OD69evIzExUdIvRzhG586dkZqaig0bNsDIyAiTJ09GTnZOgYszPDyc+Y/Et969e0Mul+Pw4cMseVSca1XUiFFISAhr36JNy44DBw6w6awDBw7E5cuXJU3w875+UQYmCrlsW7duZeIok8m0qi3jAvQRGDJkCKysrBAbk7vAhfDlkCFDtNo+XblyhaX6q1QqhIaG4vz581i8eDE6dOgANzc32NnZoUGDBhg7diy2bt2qVYQkIiKCTd8obp+frKws1KlTR2KFVKlSBYGBgXj8+DFzeIpFaMaMGQWKkNjhnFe8VCoVwsLCWDHo119/DZVKha+//lpDQKysrHD+/PlcJ/uA/pKCVCsrK1y9ehWpqaks9C8ujG3Xrh3i4uLw66+/Ql9fXyKA73vv7969y9fy6dWrFzIzM3HgwAGJRSdcA8UNV3/5ZW4aR5s2bQr1I7558wY//fQTnj59mq/zP7/34OPjozFdJD8Ex/WgQYMA5E55IaJ/ZNoIF6B8fiHc3d3Rpk0bALnheKEfc1FHH+dHWloaFixYwKwF4aaNb2nnjp1sy/K+ynBtHJuzZ8/W+MWvVq0a3rx5g4CAACZy4m3SjBkz8o3k7d+/X5LVLdy++uorKBQKSSW6sMDnzJkDtVrNrDnxzdraGtevXYdcLkfv3r2Zz+fq1ats6yhYWYIodOzYEYmJiXj8+DFLeBRvAadPn84CAsLCFTfrF0fO+vTpA7lcjkOHDknyl4QaPqEjQnG4du0a9PX1YWRkhHv37pXK9ZqZmYmQkBCcOnUKdevWZQW9BbF3714QEapXrw55Rm5WtLW1NRMkLkD/IC+ev4CBgQHr++zn5wcjIyMYGBiUyEQNDw/HqlWr4OXlJVlwRkZG6NmzZ6HtM4SevoKfQ5vOiO9DLpdj/PjxGovf09MTb968gZ+fH3OaikPos2fPlojQ3r17WRFs3m2XYHW8efMGlSpV0jjWd999B5VKxWZ/ie+vWLEifHx8kJ6ejlGjRuH8+fPIzMyU1KAJj+3QvgNLQ8jOzsbixYvZfeLHzZ07l733sNCwfIckCpX9R48e1Wg5a2JiUuIRx5mZmSzqWFhrFrVaDblcjufPn0ue//r1a5w5cwY///wzvvjiC9SpU4e12xA6NBTGw4cPYWxsDGNjYzx+/BgA0KpVK9SoUaNYbgEuQKXI/v37QUSs0v2PP/5gDZ2K08bywYMHmDFjBlvQ4ujPmDFjtG4yHxgYCHNzcxAR9u/fXyw/hPg5OTk5zBQX37y8vBAaGor79++z+VJi4ZgzOzfJ8OrVq/lWtU+ePJmJj/Bavr6+cHNz09iiLViwAEqlUiJC4ip64dykpqVKejwLz2/atGnubK08/PDDD5LjCY8XavKuXLnCimLF4pOeno5Dhw5piI+xsXGRa6/ehxCS9/T0LLSroTDVZOHChRgzZgy8vb1ZOUbem4GBAWxtbVG5cuVCr9Pk5GQWdPjzzz8B5KadmJiYfPb5QJ+9AAk9eYUtzrRp01hGbVG2OTdv3sSwYcMk1e/C7KuFCxcW+Yv+9ddf2cLMr21DcUQoOzubZReLhcbLywsRERHw8fFhtWbihfzzzz8jPj6eVWaLJ0O87xfU39+fRXXEx5o/fz5ycnLYeRaH2x0dHXH37l2kpaWhS5cukvfYunVr1koiPyHOO9ZHeN7iHxazQIPQ1qJHjx5IT0/H8ePHNZInTUxMsGvXrtKzsF+8gIWFBfT19VkXhILGO/fs0VNDbIyMjODk5IR27dphxowZ2LFjB/z8/PD27Vu0bNkSt27dKvR9CImsgqW/c+dOSdM9LkD/ACqVCm3btkXVqlUhl8uhVCrZXC1tankyMzNx+vRpdOvWjfkihOhJmzZtsH///mLlkqjVapZANnDgwFL9zFmZWfm2Mq1fvz4iIiJw48YN2NnZSbY0MpkM69atQ2JiIosgjRs3jkWcCrIG84u0CWN3hFlb4vdRqVIlBAQEIC0tjTmfW7ZsyULRBVmBQuhbOJ7w74oVK5io9+jRAxkZGTh27JhGf2tjY+NCS2iKc421a9dO0oCtIObNmwc9PT00a9YM48ePx86dO+Hv74/4+Ph8P/vs2bPZCKaCEPKBOnbsyL4bmUyGxYsXcwH6p0hJSYGLiwv69OkDILfOSdiG7N27V2vnnnARW1tbY9iwYbh+/bokElPUeq2wsDA2ffVDZKymp6djyJAhGj4Rb29vREZG4tq1a8z0F+7X09PDqlWrEB0djSVLliA9PV2r17p//77EyS2I2vfffw+VSiXJehaEwNXVFQ8ePEBiYiJmz57NcqoKyzRXq9WsJ7JY1HR1dZkIZWVl4fDhw8yX9T7xKc1Cze+//x5EhBYtWhQaDVuyZAl69uypdfX7rFmztGoV89dff0FHRwdubm5ISUlBcnIybG1tMXjwYC5A/xSvXr2Cqakps3YePnzIHNDaRC2EDGWxPyQwMDDfhVKUC/rPP/9koejXr19/kM8u7qssFqHGjRsjLi4Oly5dYs5O8dZGHLrV9jPdvXsXFStU1BChH374AUqlklW8i1/LxcWFlakI4lNYxriAEPLPO2demJcm9FQSW6ziiGdpt+0QZrVbWlqyLgbv4+jRo+jfv79W5zgtLQ21a9XWKkXjyZMnKFu2rCQhsWnTpqhfv36RW31wASolrl69Ch0dHbbnP3z4MIgIDg4OWrWuPHLkCP744w/s2bMHU6ZMQYMGDeDs7Iz69etj2LBhWLNmDXx9fZm14Ofnp1X/ZmFBtmrV6oNcHMJrp6WlMd+AeIvUokULJCUl4e+//4aFhYVkserq6kpGSmvLvXv3WHqD+LW++eYbycA/cSqAm5sbKz/QRhASExOZv0xIfhQ71PX19bF+/XoAwIIFC1g0TxCf0pgimx/x8fEsMigEFN5HeHg46tSpU6jPMCIigo0k0sZhnpiYyHxyQt/xCRMmwNbWtsQ+Ri5AxURwxAnNwJYvX87qZoozPUEIo/7555+YMmUKWrRogSpVqqBWrVoYOHAgPKp6FLrnzs7O1qg0/xAICywpKSnflqtt2rRBQkICTp8+zaJxYhEST18tyP/x7bffYvz48VCr1Lh//z7zCYnzdhYvXgy1Ws0KgMW3ypUrIyAgoNDXSk5ORpcuXVCnTh023HDevHn5Ro82bNgAILd1RmlOkS0IIao3YfyEQh87fvx41KtXD5cuXUJ8fDyys7ORlpaGwMBAnDlzBt9++y2Larm6umpV6qFSqVj7kl9//ZVZgvr6+hrJj1yAPhILFiyAoaEhy0oWLI9u3bpptXi1WeQRERE4fPgwc0QWVlsWFhYGGxubj1KxLHwO8XRRsXXSrl07pKam4vjx46weTTzPat26dVr5PgSntUKhwP3795k1IN6OLVmyBEqlUpKvJLyPKlWqSLZj+fnyhPdPRGjYsCGCg4OhUCgwdcpUjePp6+uzsoTinrOiPl6wuLTxA4lzqZydnVGnTh24u7trRFj19fVx8ID2uUrCtAwhPeHQoUMgIo2GaFyAPhJDhw6FlZUVa5+Zt3VBQRdVQaHU/O5/+/YtatSoUegAO8FfYGxsXOCiex8JCQkYMWKE1j1tBH9VVlYW246JHcIdO3ZEamoqTpw4wURIsJL09fVZ+9q850CoNxILmtC4TJz4KMyH19HRwc8//yzpgih+LXd3d8n5UKvUbGuR31x44bUAYMaMGRoiZGRkVOSI1+7duzFy5EhmHWsjRsJjhHyzSpUqadWzyN/fX9KnKD/LsLDtXF4E39iIESOYb05XV7dU0w64ABWBZs2awcPDA5mZmcjKykLNmjW1nu8k7jOsDZmZmThz5oykwDA/fvvtN/arX5w5VkJ+jVBLpQ0BAQHYuXMnUlP/lwAo3o516dIFcrkcR48eZdEj4T5DQ0P8/vvvktIHIRyuq6vLEgDLli2Lo0ePQi6XIyUlBb6+vkyEhDILHR0d/Pjjj1CpVKwyXiwabm5ukrapCQkJLFtcLD4dO3ZEfHw8bt++jQMHDgCApAxELELaTon4888/2WcvinAJ14efnx8MDQ1hYmKiVX9xQVw3b96Mjh07ombNmqhbty769euHXbt2sR/NovSg2rx5M5tyC+QOMTQ2NsaiRYu4AH1ssrOz4enpiRYtWgDILVQUQs/CaOTCfg2L8gukVCq1Cl0L2crdu3cv8mcKCwtjFdhCYp+QpPY+oXz06BFzTq5duxYZGRmS7Zg45V+omRL6WQv3V6hQgVXqL1iwgC1woXZLKGtQKBQYOnQoGjRogMjISNy7d4+lPQjtN2QyGZYvXw6VSiXJ3BaO2bVrV6hUKiQnJ7OiYfH9HTt2REpKCu7fv48KFSpAX18fO3fuBIB8y0CMjY0LtQAOHDiAsmXLsuc0b95c67YlwnmPjIxk6QinT58u8nebkZFR6I9XYQhDF+rUqQOFQoHo6GhYWFhg/PjxXIA+NomJiahYsSLLAXr69ClMTEygo6Oj1Z7422+/ReXKlbFw4UKsWrUK27dvx5EjR3D+/Hn4+fnh9evXiIyMREpKCpRKJc6dO4cpU6YUerEKyXfF6UVz5coVja2Ls7MzSynIb+a4uAeNrq4uNm/ejNTUVOaYFt8GDBiA7Oxs7Nixg5VlmJub49ChQ1CpVKwkQryFMzExwb59+6BUKiVDBRs3bozo6Gjcvn2bWULCe9bT08Pq1auhUqnYRAxxVCw+Pp5NoBC/VqtWrZCUlIT79++zKn9BZP7880+N8T7C88qUKfPeSNKhQ4c0KuSLM+AvOzubdV8UInHvQ6FQaNUtQSAmJoZZegXh4+MDXV1d2NvbIyYmBmlpaXB0dGRrgAvQRyQqKgpWVlYYNzZ3YsDFixeho6MDY2Nj+D8ovMWBEDbOe5PJZDAwMICFhQXs7OxQtWpVNG7cGDY2NoUKUGZmJurWrSvpTV0UIiMjJRXfwgJzcXGBr6+vhviI67XE1eFqtRpJSUnMJyZerF988QVycnKwY8cOODg44PDhwxoOZ3FN1d49e6FSqVjOlPi1hGrsu3fvMktInDy4ZMkSKBQKjBo1Ch4eHnj69ClSklPQoUMHjWM1adIEcXFxEv+S+H6hPWx2drbkuxML5R9//CE5RwcPHtTIliYiDB8+vFhFnELYfNq0aQU+Li0tDW3btsWJEyfg7++P+/fv4969e7hz5w5u3bqFa9eu4fLly7hw4QIuXryImTNnMou5IJfAy5cvYWpqijJlyiAoKAhqtRp169ZFu3btuAB9bIKDg2FiYsKqlIVeueXLl9eq9cXQoUNRpkwZuLq6wsbGBuXKlZOM2snv9vPPPxd4zNjYWPbLXVQHo0BISAhzXoqFw8nJiYVbHz58iMqVK2sswtatW0uKPd83C2zo0KFIT09HaGgogP8VXObd2uzcuRNqtZpFtsR+JWdnZ5b+AOTmZAnN3MVbv59//hkpKSmIjIxEcnIyOnXqpPFaTZo0QUxMDO7duycRH7FopqamMn9Jdna2xLISXs/IyIgVxJ46dYqlH4jFZ9CgQVpngedFSDMorA1GZmYmatasCR0dHZQpUwZlypSBoaEhDA0NYWBgwHxmkjloWlgxb9++haWlJfT09JgfqmXLlmjUqNFnOyXjsxWggIAA6OrqYvny5QD+VwVvZ2eH8HeFt1Pt27cvtmzZgvj4eISGhuLly5e4d+8ezv99HkeOHMGGDRuwYMECzJ07F0OHDoWpqSnLvyjoAhF8OCWZzPDmzRvWBkRYXB4eHnj79i2ePHnCtl3ihdWiRQuWTyJ2ricmJkocvYJ1cufOHQD/q78SH8/AwADbtm2DUqmUDBUU+4zEc9OE17p27ZqGJeTo6IjY2FgkJyez3kDiW5MmTRAfH69RzS+8lwEDBiAtNY05bAURyszMxMiRIyXvu3v37khKSsLZs2dRrlw5DTEcOHBgscUH+F/Vfps2bQq0VLKysuDp6Znvj5jg2DcwMICRkRHrYdSrV69CXz86OhoVKlQAEeH69esAgB49esDDw6NEn4sLUDG4d+8edHR0WFLahg0bWG+a/Fo+5OXZs2dFahA/Z86cQjNWnz9/DhMTExgaGpa4gVVwcDCzhGrWrIng4GA8fvw43zYZzZs3z1d8hH8TEhKYJaSvr49ff/0VarUaP/30E1ugYvHZsWOHRHzEC7lixYoSx3jetIXbt28zS8jS0hIXLlxAbGws23aJX6t+/fqIioqSWD7i1xo4cKAkkpj3tTIzMzF69Gg2HDIrKwtnz56V1MEJrzVixIhC22kUhhDhbNCgQYGFvEIXy2+++QYHDx7EwYMHcerUKVy8eBGXLl3C1atXcfPmTdy5cwd+fn745Zdf2Na5IMRtOYRWs2PHjkWFChWK3YCfC1AxuX37tqQM45dffmH+ksJ6L4u/6MK+dOGCT0lJQVpaWoGh+zt37kBXVxdmZmaSxlRFRfiVDw4ORv/+/fHs2TMEBQVJLB9xxnNBmbTiqajt27dnmdyC+Ij9LIaGhti0aZNk2yUWjAoVKjDLqaChgZcvXUbt2rVx8eJFJCQksGb0YkFo0KABoqKi4OPjIxEfieWjRRpDeno6NmzYgNTUVFy+fJlZoOJzNHLkyFJp3CXU+NWuXbtAiyMnJwfLli1DcnKy1g5uX1/fQq/FjIwM1KpVS2JhT5o0CTY2NsXuN84FqJjcvHkTpPO/Bk1LlixhCV7aNKL/8ccfte7xk1ew3nehXL16lUWWStIoKu9rPHv2DFWrVtVwzLZu3ZrlkxSWWCksVpVKJbF8xJErISlRnEgoFp+7d+/ma43kJ0KpqamIjY2ViI+4YDY6Ohq+vr5sSyEWp/79+7PFW1ARq/jv165dg62trcZrDRs2TKPhWnE5deoUi+YVlIyoVqtx+vTpUrdKMjMz2dZcqEn86quvYGlpqZXV/ykio88UtVpNMh0Z6evrS/4uk8lIh3QKfK6Ojg5du3aNfvjhB3r58mWhr6WjoyP5b/H/531PeR9fHMSv8fTpU+rTpw+9fPmSZDIZe52WLVvSoUOHyMbGRutjmZiY0LJly2jBggWkVqtJR0eH1Go1GRgY0Nq1a2n8uPE0efJk2rRpE3seAKpQoQIdPnyYGjVqRGqoCUChnyEzM5P69etH169fJ5lMRgBIrVZTw4YN6dixYxQRHkEDBw6k8PBw9pkA0IABA2j37t1kbm5OAAo838Lfr1+/ToMGDaKYmBjJORo0aBBt3LiRUlNTS+WaE15PoVCw7/p9rF27lv76669Sv+6Fz6dUKomISFdXl5RKZaHv51PlsxUgYXHkBQAVoj8Ede5iOHv2LHXs2JF69OhB27Zto7CwsFJ7b8KFUhKePXtG/fv3p8DAQHbxq9VqatGiBR07doxevnxJ8+bNI7lc/t7zIWbp0qW0YMECAsBEwcjIiDZs2ECTJ02mSZMn0caNGyXi4+TkRMePH6daNWvRlStXSKYjK1BgdXR0KDIykgYMGEA3btxgjwVA3t7edPz4cYqOjqY+fftQSEiI5Fh9+/alXbt2UUxMDL1+/bpA8RG4ffs2DRkyhKKioiRCN3jQYNq1axdt3ryZmjdvTvfv39fqHBX2oycWy4Iel5KSQuPGjaOxY8fS1atXKTs7W3qN5rlm894Ku+bFgiOTyUr8o/eP8bluwYQ6GCHcLWzBXFxcCp29npWVhUGDBsHHxwePHz/G/Pnz4e3tDTc3NwwYMABHjx4tVouDGzduQFdXt8RbMCA3sTK/bVeLFi0QFxcHf39/tn358ssvC82yXbFiRb4OZ2FYYn65NUISZHZ2Nvr37w9DQ0NJEWh+W6/IyMh8fT7169dHZGQk/P398x0l1K1bN6SmpiI4OBienp6oUaNGoX60GzduMIe32OczcOBAZKRnYN26dSxDO28ZSHE4cuQIS4mIi40r0FfTtm1bbNiwAVOnTkX16tXRokULbNy4sdBawsKuW2FEk+B6mDp1KsqXL//ZbsE+WwG6f/8+9PT0mBNaaFLl5OSklRM67/48KysLt2/fxrRp0+Du7g53d3eMHDkSFy5cYDPDCvMjBAQEoEyZMjAxMSlWIapYfKpVq6axsFq0aIHo6GjJIhaP1Xlf76FffvmFLURxW4tNmzZBqVSyoYJi8XF0dMSdO3eQnp6OwYMHS7KSxRNexeITHR3NBhCKp58K7WIfPnwombghFp/ExEQEBQVJwtc1atR4b05XXvER5wxlZGTg3LlzLNdGnMpQktYVQvuXatWqFRhBValUksZl7969Q40aNWBnZwd3d3eMGzcOd+/eLbSqPi9yuZw5oYUE0kmTJsHa2pr5ArkAfST8/f2hp6eH39b/BgDYsmULiAj29vZa9VfJL6wr/qLPnDmDVq1aQSaToUaNGpg1axaePXtWaOi8XLlykMlkuHHjRqlYPsLCatasGWtteuHChXznuU+aNEmjxmnt2rWsmbu4SbpQXyXMcs87ZkdII7h79y57vjhalnfmWkREBOs3LX5P9erXQ3h4OPzu+zHxEb9Wr169WLRr/vz5GvfXrVsXQYFSEbp181a+zuvevXuzH4vo6Gj06NFD4/1UrVqVjbYpKsKggYYNG2pVSyZcV3K5HE2bNsWlS5fg6+uL2bNmo27duujYsSO2bt2qtbWdnJwMDw8PEBHOnT0HABgxYgQqVqyodcSNC1Ap8fjxYxgYGGDJkiUAgGPHjoGIYGtri3fv3hX7uGlpaTh79iwmT57Mmm8Jt/nz5xf43MjISDaVQhgTVBRevXqV77aradOmGn2Vjxw5ojGOhogwceJE9su6efNmjWhXmTJlmPjkN9nCyckJDx48QGRkJL7//nukpqZi27ZtMDAwkDxOXImenJzMJpaKBcHb2xsREREICAjI1/Lp1asX5HI57ty5g927dyM9PZ21FBG/51q1ajFL6Nq1a6zfkvi1unfvzhahsPDFk0DE771GjRqFtlbNDyERsWPHjkWKqCUmJqJ+/fpslpxCocCJEydYTpezs3OhSa6CqAopC+JERFdX1yLltHEBKgXevHkDMzMzzJ07F8D/KoW1LcUQt0HIzs7GrVu3MGfOHHh6ekoWNBHBxtoGAwcOxP3797X+hSrOdAbhM+StkXqfoB48eDDfKaczZsyASqXCqVOnJI3IjIyMWL2UWHyErZKjoyN87/kiPj6edd/r378/FAoFtmzZomFJCZXogk9NLBqenp549+4d/Pz8NBqYCcMahbYeTk5O0NfXx969e5GZmcmq5MXnoXbt2ggKCsLNmzdZro9wn5ABnZ9VGxUVxZrJiV//8uXLRf5+hNwobUZ+5xWgWrVqYc2aNZgxYwY8PT01yn60yYQODw+Hra0tdHV1WZfJz31A4WcrQDExMbCxscGECRPYL6NMJoORkVGh87aVSiWmTp2K/fv3Y/369WjatKnG0D5zc3O0adMGa9asQUhIiFbvKScnh03S1GZ0c16ioqLgVNFJUqZQmDW3f//+fC0hoUbu9OnTMDMzg6GhIevQKB71LCxIOzs7XL9+HampqZKtlJBLo1Ao8Pvvv7PzJNxnaGiIXbt2QalUspllnp6eCA0NxYMHD/ItLO3WrRtSUlLg4+PD/DiCdbZ3716kp6ezannxTXBk37hxg1lB7du3LzToEBMTw0RIsDiK4zMRtnRCR8L38ejRI/z8888IDQ3Fn3/+iUGDBknGPgk3S0tLtGjRAt99951WbWtfvXoFc3NzGBsbsyBH/fr10bBhw1JvQcsFqBCSEpNQqVIlVkX88uVLZg1cuHCh4L25Ss3mh+X9RW/UqBEWL16MJ0+eFKuhvNAGY+LEicX6XEIf5MaNG2u9lfzzzz8lIiSIgzDE7uTJk6yMZM6cORpbIUF8hMUqlICIjyUWIcESEjcGE9plLFy4EC9fvsSjR4/y3XZ17dqVWSsnT55kgpZ3qmlaWlq+1fz16tVDREQELl26hCFDhmgtJGIR0mYKRX4RKG9vbxBRvl0kxVy6dAlGRkZsPpv4VrFiRfTr1w9bt25FUFCQxJdUmIg8ePAABgYGsLa2RkREBDIzM1G5cmV07dr1c13Gn68AKRQK1K1bFw0aNIBarUZkZCT7VRRClAU5BwXfgEwmQ7Vq1TB79mzcvXtXw5Qt6i+LMKyvc+fOxfpcoaGhGDlyJKtU15b9+/ezwkZxkaogQgCwaOEiDf+Kg4MD67wobEvfvHnDLDnx4h86dCiys7Ml2zFxTx5hexcaGsr8Z+L30qFDBw1rRTyvXuxfOnDgAORyeb4iJFTPF/U7ioiIwPjx44vcC0iwTitUqAAdHR1Wh/U+hOksQu1d1apV8dVXX+HMmTP5hsu1baR/4cIFFs3LyMhAQkICrK2tMXLkSC5A/wStW7eGi4sL0tPTkZOTw9LUC3PoqdVqNGvWDM2aNcPJkydLNWV+48aNrAeyUMX9sdi5cycTobyWkFqt1vDjWFlZ4cqVK5JFIK5DE37xxYv/yy+/hFKpxMaNG1kbVrGDe8+ePcjIyGDNy4Tnde7cmZUv5F1oe/bsYT4RcX+fgwcPIjUlVWOktDBtVVyG8qG3IPfv34eBgQFMTU0LjYb+/vvvKFeuHGbPno0rV66UWoRq3759zDpWq9V4/fo1ypQpI+mfzQXoIzJq1CiUL1+e/aIJFddC86r3XZQqlQqzZs0qUa7O+7h58yZ0dXWL1Du4pJw4cYIVme7bt09jaigRsemb27dvh76+Pqytrd+7VRXOW3BwcL6W0KhRo5CdnY3NmzdrWEJly5bF4cOHoVQqWROzTp06sdys930ne/bs0XColylTBgcPHkRKSgrrNJm3/5G4C8CHRGj34uHhgcTExAIfu3fv3kInjhQHoW9T7969AQC+vr6QyWRa9UDnAvQB+P7776Gvr88mRQpO0AEDBhTpoizNizc8PJzt/bVps1ka4iNMQBXSBHbt2qXhLCYi/PDDD2yxnz9/XqtzEhISkq8lNHr0aKjVaolPSLCEzMzMcOzYMahVaqxdu1brPJc//vhDYsEJInTkyBGkpqZKQurC+2jTpo1WUypKiuC479Spk9YdFEoboUh43Lhx7LsnIpw8eZIL0D/Bnj17oKOjg0uXLuX6OP6/uVbjxo3/sXG1WVlZrK2q4Oz8UL/Op06d0mi8JUxI2Lx5M4u8iBfs999/r5XwiqvQX79+zSaOiLd2Y8eOhUqlwvr161koX7jf1NQUR44ckTj+iytCZcuWZdXleSN0gmO7sA4IJUGlVDHr+uuvv9bqO/0QIiQ0lhM6cwr9iYQukFyAPjLXrl2Djo4OS4jbsWMH878kJSb9Y+9LaJLVvXv3D9Yq88yZM0x8xFNKxRGeLVu2SERI+Lew6a7iBZaYmIiUlBQEBgay8hCxCI0bNw5KpZJN6cxrCR0/flxrEU5LS4NCocCunbvY+xaOZWFhgTNnzmj0FxLuF0fXSpuIiAiWYHr27NmPsuXLS0ZGBqsD27t3L4DcKSFly5ZFcHAwF6B/gtevX8PExITlZdy6dQsymQzm5uZaJSN+KHbt2pWbVVzRSeuykKJw7tw5loynr6/PLBxhi7Vy5Up88803AIBt27YxYRCL0NKlSwt9nZSUFPTs2RMtW7ZEUlISAgMDUb16dY2cowkTJkCtVuPXX3+VWEKCcBw7dqzQ14qPj0enTp1YZ8Pt27drbO3eJ0LC5+rSpQuzhEpTIE6fPv2/dr//n5H+sQXo7du3sLOzg66uLutI2blzZ7i7u3+2WdCfvQClpqbC1dWVhbzDwsJgaWkJHR0drYf6fQiCgoJgbm4OmUxWrBlSBXHp0iXmYxKER0dHh22tVq9ezQRH2I5t2LBBQ4T09PRYGcv7zu2AAQOYyLRv3x5xcXF49uwZateurbENmjZtGlQqFVauXKkR6rewsGANtPIjNjZW4mQWGsdv3LhRw6qysLDApUuXkJCQwMo/xO+jd+/ebEGW1jZIGIrYsWNHZtF+bAG6ffs29PT0YGlpidDQUOTk5KBy5cpFLgvhAlSae3NV7t68cuXKzHwXkuh+//33f+x9KRQKlug4efLkUjvuhQsXWK5TfjVqK1euZBaIsCiFjOy1a9dq3CeTyfK1hPKKj/D46dOmM4EVatbE/qWpU6dCpVLhxx9/lLyGkFkuVHDnFR9xTpbwPGEE0rp16zTet42NDW7cuIHY2Fg0btxY43z079+/1KyCrKwsNGjQQDJq6WOE/fPzjRERvLy8kJOTg5CQEBgbGxc6IogL0Adm5syZMDAwYKnpQuh37Nix/+j7EuZsFda6QVtfzLVr1ySWT96Si19++UVjoQpDBwWWL1/OHiOe0rBs2TLmtE9NTWXzr8THqlWrFl6/eo2goCCEhYXhyZMncHV11fDFTJ06FWq1GqtWrWKvJfxbrlw5nDp1SlIsml+ioY2NjSTZT9xORHgdW1tbXLt2DTExMWjSpIlmE/rh/2tCXxKxuHv3LoyMjCQtVv4JAZoxYwabaQYAf5/7u9g1h1yAShGhSZRQfS4kAtapU6fEo3BLajLr6+tDJpOxKF1JLB+h37FYfATLZ9myZWzxiR3AwrZHvFiEx+bNho6MjER6ejqzfMTHql27Nt68eYMXL16gatWqqF27Nt69e4dHjx6x+WRiR7gQKRI3QRMfKz09HcnJyRrjgogI1tbW+U62XbZsmUbio42NDW7duoXo6GhmCYnFcPjw4Vo1ti+Ir7/+miU+intLf0wBUiqVzKJes2ZNriiv/AUymUzSp5sL0D/Aq1evUKZMGRbZuXDhAnR0dNhe+Z8iMzOTjfIVCmaLQ05OTr6tLhYuXMgWpti5LFgaYsdv3gWzZMkStkiF0TkZGRkYMmSIhvjUqVMHoaGhePLkCWsfIdRkhYWF4fHjx2xah/j9zZkzB2q1WvL+bGxscOnSJSQnJ0tGMwuvZWVlVWAd39KlSzVEyM7ODr6+voiKimL5SkIjMrGFWBzBSE9PZ9n1gr9M27KJ0iQsLIxVwQuZ64MHD4adnd1nOw3jXyNAcrkcNWrUQLdu3QDk1jGVL18eurq6hRalfmiWLVsGIkKlSpVK1LFOaDcrLHIh2iXedgm3vPk372P+/PmwtrbGuXPnkJ2dzSwf8eKtXbs2QkND8fjxY7bd0tXVZa8pZFf7+fnl22ZViMT9+OOPqFChAs6fP4+srCz07dtXw/KxtLTE+b/PF/q+f/rpJw3BdXZ2hr+/P8LDw5m/Rji24OMqjmBcuHABenp6KFu27EfLas+P8+fPQyaTwd7eHhEREVDkKFCrVi00b978s52I+q8RICC3K5yDgwMSExORnZ3NHNGFjVIujNDQUCxfvhwTJ07EyZMnJT2EtCEwMBAWFhbQ0dFhTcCKQ3JyMpo1ayZxKv/6668abVbLli2b77brfZbVy5cvkZ6eLvH5iJt2hYSESIYhii2P3r17SwpL79+/z4bmiUVowYIFyMrKQlhYGDIzM9GvXz8Np7GdnR3bpmojFIJ/LW8jtcePHyMyMpKVj3h7e7MOiUUVILVazUS5d+/eRbZ83r59ixUrVmD69OlF+mz5sWDBAtYVU61W48XzFzA2NmYlR1yA/mGEqahCS4mpU6ey0HFRRUPgyZMnbEEJi2r+/PlFuojUajUGDhzILp6S+KRevHjB+l+vWbNGwylramqab5SpMOtRaB8ivlWvXh2vXr3CgwcPmOWjp6cnaQAmzrcRzom4+ZggQC4uLoiOjoY8Qy7pdph3W1acRZk30ubu7o7nz58jPDwcXbp0YakYxdkyPXnyBBYWFiAiHDx4sEjHefbsGWtMJ/RMWr16dbG+d5VKxbK/Bd/a7t27QURa5VdxAfoI+Pn5SZLrjh49ynwKxWm9Cfyvrizv9qawSui8nDt3DjKZDHp6evk6V4vKxo0bNRy7QgFoUUhNTc3XGqlZsyZev36tMb1C2Hb17t1bQ3zEC9PX15dZTI6Ojrh165YkrC+2WsqXL49z584hLS2tyFNE1Go16yEtfn9VqlTB48ePJfk6xREgIepUo0YNjW6LhSFkwueN7BXnWgwJCYGFhYXEpTBq1CiUKVOm2Nc2F6BSJiMjA1WqVEGXLl2YH0jIFC6sN1B+KJVKVs+V9yaMxC2KM1rYPvXq1avEe3ZxeYUQahf/QmtDSkoK23aJo2rVqlVj4uPk5KSxiAYOHCjpu/y+qah+fn5o3rw5Ll++DLlcznw+Yv+StbU1zp49i8zMTPTu3RvOzs7w8/MrsggtXLiQtZUV3mdJq8Nfv37Noo4rV64s8vPFk0HE57c4lt7evXuZJRkXF4fMzEzUqFEDTZs2/ez9P/8aAQKAL7/8EtbW1oiPj4dSqWRma3EjUMKomtL4FTt8+DBkMhkMDAxKJUP7xIkTcHFx0bB8tBGg1NRU9O7dW8OhLPh8Hj58KGnGL3z2Pn36QC6XFyg+YhHKyspCZmZmvpaPra0trly5ArlcznpJC4usOC1SFi5cyCrnly1bptXEioL49ttv2Tjq4gw4EGasia8dS0vLYl07gjUl9Ix++vQpDAwMCh2QwAXoIyP8UgiJdz///DPzZxQnFyQoKIgV/wmtQoUcjKIil8tZSL5Lly6lUqn/5s0b+N7zLdRCEJOens58UuItnGD55O3hLJ61lZqayo6njQBlZGRIXiu/PB8hh0v8XqpWrcpmdxWlncrGjRtLZYv7+vVrlm3OCnvVRT+G4AgXhHHjxo1FdkQnJyczP+T69esBAOvXrwcRsXA8F6BPhJCQEJiamrJM0QcPHsDIyKhE4fjo6Ghs27YNv/zyC27fvl2i3I99+/axJLmC6qK0XXBFsXoEy0ewNsS/zLVr10ZISAh8fX2Z+Ii3SsKgv++//x7Dhg1jLWsLEp+8QifcypUrh0uXLkGtVuPvv/9GRkZGvqOBatWqxUbYFCd6VRIE34+9vT3evn1b7GPGx8dj//79WLt2Le7cuVOs93L27Fno6urCwsKCnY9OnTqhYsWKhTZF4wL0kVGr1ejRowecnZ2RnJyM7Oxs9itU3AbxpUlmZibLZvX29i5xm86iOFdTUlJYtEu80KtXr443b97Az8+PTacQ5+YMHToUGRkZWLx4MROsMWPGvFeEBKHLz79kbW2Nv//+G2q1GhMnToSBgQF++uknKBQK1mhLLIxiEfpY+Pj4sOb+4vyhf6rYU3ADdOzYESqVCmFhYbCwsPjHy4y4AL2HzZs3S5x9woSJypUrfxKTIy9evMgcyAVVopcmYmtEXKZQrVo1BAYGaoTOBQEYMmQI5HI5S4IUW0Xjx49nfhbxAk1JSWGhdvG8MWtra5w/fx6KHAXGjh0r2XYtX74cSqUS48aNy9cSevXq1Uc5Tzk5OejUqRMT5vzSDD4mycnJLMNccIQL4ffiDL3kAvQRCAwMhLGxMcaPHw8gNyQsNDvXJjv4Y/Dll1+yRSm0kv1QpKWlsbnuYnGpWbMm3rx5g0ePHuUb7Ro8eDBzOAs5R2KfkFB0KvZlpaSkSGbIix33587ljhF+9+4dC9GLUwlWr14NlUrFzo1YhOrWrcsabn0IIRCOuWXLFva6wvy0f5KTJ09CR0cHZmZmePHiBdRqNTp16gRbW9vPdg78v16A1Go1unXrBnt7eyQkJEChUKBNmzasRcOn0DclJCSE+Vq6dev2wSZapqen5ys+QrQrICBAMjpHHGoXnPbC+Vq1ahVLfBSL0MSJE5GTkwO1Wo1hw4ZpWFnCtkt8LGESqtjRra+vjw0bNkCpVOYrQvXr12f+mA/B69ev2XfSt29fNtr6n0TYxnbp0oVNwDA1NcWXX375b1qy/y4BAnLHFRMRc/QKWdLlypX7R7skitm6dStbyMXJM9HG8hk6dKjGQq5atSqCg4Px8OFDVKhQQSPDeeDAgUhPT9ewDoDcyva87T6Evj35jW62srLChfMXNHxWAHDv3j1JtE3o7Lh582YolUo20kcsZs2aNStWSLwwsrOz0blzZ5Ye8OLFi3/8+hDnsQntNtatWwciKvUGd1yASpnY2FjY29ujR48eAHLruaytrYs9LvlD+RuEynMzM7NSb6kQGRmJGjVqSBa4l5cXy/PJb1zy8OHDkSEvuH/OkiVLNApBiQjTp+c2Ktu0aRNkMplWhaU+Pj75itDWrVuRnZ0tmTUv3N+uXTvW46e0WLp0Kfscmzdv/iSujzVr1rBM8vDwcGRlZaFu3bpwdXVltW1cgD5hJk+eDGNjY/ZrJiRzVa9e/ZNwRgO543sEJ2PdunVLfV//6tUrls3t5eWFt2/faiQZCrchQ4ZovbB//PFHiZ9H3H5DsO6EX+n8omRigbt+/TrLOBZERphhn5WVpRHKnzdvXqluj06fPs0mcAwePPiT2HplZGSw6K3QFfLGjRuSFixcgD5xfHx8oKury76wmzdvwsjICDKZDIcPHf5k3uf58+fZAujfvz+ys7JL9fghISGYNWsWXr16hUePHkk6GAqLeuTIkWzbpW3hrrjlqtgSEtpv5N125SdAwv9fuXKFdXoUzwI7fPgwMjMz0adPH+jr6+OHH34o1dKDJ0+eMAusZs2axRrX/CFKIc6dOwddXV0YGRnh3r17AHIzq42NjVmCJhegT5ysrCy0bNkSzs7OiI2NhUKhYE3P27RpU+JU/bzbqf379xfbSSpMu8zbPKs0HeZKpRLNmzfX8PkMHToUGekZRXrN2NhYKJVKlmme1xKaN28emyn2PgHKy7Vr1zTykMzMzHDq1CkkJiaWel+nqKgo1jfI2tqaLfSicOvWLTYhtrRQqVTo1asXcz4rlUqEhYWhXLly6Nq167+i9us/IUBA7tBCIsLWrVsBAMeOHYOuri709fUl/YZLwtOnT9G5c2c4ODiwViBFJW8zMCFlvzRRq9W4dOkS65MkbDnEPZO1EaCnT5+iZs2azJcm1GDlLboU1ylpe+zLly8zx6uwFStu6UtBpKSkoEuXLiAiGBgYYN++fQX6vfIjMzMTLVu0ZNvO0hqC6efnhzJlykAmk7FcH8EfVNLseS5AHxkhkathw4bIzs5GRkYGW4AlHRgol8uxcuVKWFpaol27dggKLFl0LT4+ns25MjExYYPnPsTiW7FiBWbPns22XdpaKc+ePWODCfX09LB06VKoVCosXLiQWS3ibZnQtbEo1tW5c+fg4uKC9u3b49q1a6X++eVyuSRXadmyZcWyONevXw9vb29kZGTg9u3bGDNmTKlYQqNGjmKZ8vIMOVJSUlCtWjXUrl27xL2tuQD9A6xYsQJEhL/++gsA8Pvvv7NfPnGzqqL6lxo3bgwbGxtYWVmx2VvC1q+4TcfevHmDWrVqMREqThuRD8Xz58/ZQEJx2wshYU/oy1PQ8ENtz3NMTMwHGSaQk5MjycKeMWNGsba5GRkZ8PT0hLe3N/z9/dG8eXM2k2379u3FTni9f/8+TExMQETMChYm/X4q0TkuQMXY61eoUAHt2rWDUqlEYmIi61TXr1+/Yl2Ac+fORefOnfH69WucOXMGVlZWuHPnDp48eYJmzZoVu/MdAEn707Jly+LAnwc+yHlRF6G8+9GjR2wGmDgk7uXlJala/+abbzR8Qrq6uh+t5KSwLZO4wdzEiRNLZLEEBASgTZs2MDIyQpUqVZCWlobg4GC4urri8uXLxTrm6C9Hs66O8fHxyMzMRP369eHu7v7JRG65ABUDwVkqlAOsXbsWRAQjI6Ni9eZJTU2V/EKPHTsWDg4OcHJyQr9+/Yrc2S8v9+7dY6FyU1NT/PHHH//YufPz85P0gxYWcP369fH69WuNLZzQu1ic5SyTySQTJT42aWlpLLFRmBdX3OzzEydOYMSIEThy5AjS09Oxdu1aVKpUCX379kWbNm1YPlRRefToEczMzCRtN/bv3w8iwi+//PKPnTsuQKVAdHQ0HBwc2Fyn5ORkeHp6sirjkuR+XLx4ETVr1kSVKlVKtdYsICCA5QgZGhpi1apV/8go4PwmXTRr1gxhYWEa4iMg3o6J672WLl360aM4UVFRLKokNKcrrvgcOHAAVapUQd++fWFpackCGa9fv8YXX3yBatWqFTuXSyhj8fLyQlpaGjIyMuDt7Q1nZ+d/Vd3Xf1KAxFbQ8WPHAeT25hF+nYvr8D1y5AjMzc0xYsQIREZGsr8rFAo8fvwYu3btKlZuicCzZ88kDdEmTZr0UR2Rv/76KwwNDSWJgC1btiy0HEKlUrFhfuJb69atJWUeH5rHjx+zoIOOjg7mzp1b7GjV40ePUblyZeYYHzhwIBYtWiQRs+J+11evXoWxsTF0dHTY0AGhud6vv/76r1+b/wkBio6OhpOTU250QS5HdnY2a9latWpVyXgZbQkODsb58/8rNwgKCsKvv/6Kli1bsm2LMEu8uISGhrL+wkSEzp07f7RG5Gq1Gnfv3sWECRNQp04dfPHFF4iLi9PquSqVCgsWLICrqysaN26MFStWfNQBeqdPn2ZJhgYGBizaVVzOnDkDCwsLzJo1C7dv30blypXh4OCAWrVqoUOHDsVOwcjJyUGHDh2YQGdmZiI1NRVeXl6oWrXqv9r3858SIOB/RamCT+XChQvQ19cHEeGnn34q9nH379+Pjh07wszMDK6urti6dSvWrVuHSpUqlUpDraTEJFZKIjgpxcL3McjMzCzWeKOEhISPOh5bLpdj0aJFrAWLpaWlJJpY1G1sRkYGNm3ahOSkZFy7dg0eHh4wMDDAokWLcO/ePWzevBnffPMNQoJDivV+d+7cCV1dXRgYGLB2soKPUshP4gL0LyEtLQ1169aFs7MzoqKioFarMWLECFYF/fz58yIfU6VSYcmSJZg3bx5mz56N6tWr48WLF2jWrFmpVLkLi16pVGLt2rXMUWlkZIS5c+d+1C1NcRbwx+Tp06fMmhByaXx8fEp0zLCwMNjZ2aF79+7IysrCu3fv0K5dO1SrVk3j2EXNJYqIiGClMcOGDYNarUZYWBhsbGzQpEkT1o+JC9C/iGPHjoGI8O233wLIdSA6OjqyeVclcUirVCqMGzcOtra2qF+/vqRn77Jly7Bz585i9TcWP+fatWvMgS44hG/cuPFJnuuP1UkwJycHmzZtYqUcRIQRI0aUmvP29u3bcHJyQqdOnZCYmIiMjAyMGTMGNtY2rKFccWaPCW1obWxsmKU8c+ZMyGSyYofyuQB94igUCvTo0QNGRka473cfAPDb+t+Yo3L/vv0lOv6dO3egr68vGZUj1HoJjaVKw581evRo1iCsbNmymDNnDiIjIvFfw8fHh/XyERrJb9q0qcTned++fZKoZkBAANzc3NCuXTukp6dDqVTi1KlTbFJIUQXowoULzMEvWMp37tyBoaEhRo0aVexhilyAPgOePXuGcuXKoWPHjsjOzoZcLmdlEC4uLggJCSn2sQcPHowmTZqwJLeFCxfCzs4Ojo6OWLx4caluZ44fP46aNWuyxefm5obt27eXer+cT5G3b99i9uzZMDc3Zz8e/fr1k/jcint+IyIisGDBAhgbG0tysF6+fAkHB4cS1+rFxcWx6KYQGRQGFtjb2yM0NPSjWpBcgP4BfvnlFxARfvvtNwC5afDlypUrcV+Yv//+G9evX2dJeVZWVjh69Cjq16/PEiG3b9/OSkNKSmxsLGbOnMlS+IkITZo0wfHjx0u1SvtTISoqCkuWLGERLsEpv3v37hKPYgZyC5gbNmyI6OhoLF++HMbGxuwaAYCOHTuyAtTiMnPmTFbtL0yCFQpON2zYwLbzXID+xWRkZKBJkyawtLRkv5rCRaCjo1Pi2puvv/4apqamOHfuHF6+fImqVasiKioK27Ztg6GhIavQL82tSM+ePVlLVB0dHTRv3hyHDx/+6I7qD8G7d+/w008/sfQGYa78woULNcL7xRWgjRs2wtbWFmfPnmV/W716NYyMjDBnzhwsX74czs7OCHgQUOzPceLECTYVRbCInz17hvLlyzOLvDhbOi5An6n/wMjICJ06dUJOTg5ycnLQvXt31s/Y39+/WMdVq9VYt24da6ewe/du1KtXD7///jvMzMyYCb9+/XosW7asWOHt973uX3/9xbaTQgZy/fr1sXr1aoSHh39W349arYavry+mTp0qsXhMTU0xatSoYo1wzo/MzEwsWrQIVlZWsLa2xrFjxyRbuH379qFWrVpo2LBhidIf3r17x7Lbha2XXC5Hu3btUK5cOVZXJ74euAD9y1m+fDmICOvWrQOQ28ZUuNgbN25cKolgkyZNgoWFBaytrfH777+zX0ILCwtUrFgRU6dOLdXtUlZWFo4fP45OnTqxJvLCnPOxY8fiwoULH2wSR2kQGRmJnTt3onPnzpKtZfny5TFu3Lhi/zDkR3Z2Np48eYIGDRrg9u3b2LBhA8zMzDQav2dmZrLvSKVWFVkYFAoF+vbtCyKCnZ0di54tXrwYRCTpe/RfEB0uQKILq1OnTjA1NWV5HceOHWNbmfHjx5fIQpHL5ahVqxb09fXZdANfX19YWVnh559/RlhYGBo1asT8DKXdBfHcuXPo27cvc9YK7TTq1auHb7/9FleuXPkkmpy/ffsWBw4cwPDhw1lahHCrVq0aFi1aVKw8rcLOz8iRI/HLL79IHPfz58+HlZUVbt++XWqvJbSFkclk2LZtGwDg7p27MDIyQo8ePT5qsiYXoE+Mly9fwsbGBjVq1EBUVBQAsKpumUyGTZs2FfvYOTk5+P7779lFFx4eDnd3dwwfPpwJ2++//44mTZqUWqFmfr6Dp0+f4rvvvkPdunUlo3N0dHRQtWpVjB07Frt378ajR48+uCAplUq8e/cOFy9exJIlS9ClSxc2tUS4mZubo3Pnzti+fTubUFpa5OTkwM/PD3K5HL///jvKlCkj8fuoVCpMnDgR9vb2ePToUYlf78yZM6zvtzBSOSY6Bl5eXqhQoQIrrfmvWT5cgEQIs8T69u3Lmor169ePLQZh1HNxxEAgMTERHTt2RIsWLZCamsr+PmXKFLRs2VJirn8o0tLScPXqVUyaNAnu7u6S5vSCf6VatWro168fFi9ejAMHDuD27dsIDg5GbGws5BlyrYRSqVRCLpcjMjISz549w99//43ff/8dkydPRrNmzeDo6Chp7yHMbWvZsiVWrFiBJ0+elJpvLC+pqamoU6cOayQ3Z84c2NraShq+y+VyzJo1i0Wpiou48X29evUQFxfHWvDKZDKcPHmSiR4XoP84c+fOlcwOi4qKQt26dUFEqFSpUrG2AOKL6smTJ7C2tkbXrl0RFxsHlUqFAwcOwNjYGPv370dKSgrmzZsHb29vdOrUqdiipy1JSUm4fv06vv32WzRs2FDDChFuBgYGsLGxgZubG+rWrYsmTZqga9euGD58OMaMGYMvv/wSo0ePxtixYzFixAj06tULTZs2RZ06deDs7CzZ/olvhoaGcHd3xxdffIHt27fjxYsXGuJbGotSrVZDpVIhOjqa/W3fvn1sHptCoUCH9h1Qr149SfZ6SYmKimLjdRwdHfH48WMAubPViAgLFiyQWKxcgP7jZGRkoGvXrpDJZDh+/DgA4NHDRyzFv169eiWezBkQEIDGjRvDxcUFjRo1gpGREWbPno3U1FS0b98e1apVw44dO7Bs2TJUqlSp1PKFtNmWBAcH4/Tp01i6dCkGDRqEunXrwtLSUqMlR3FuxsbGsLe3R+PGjTF+/Hhs2rQJvr6+H63ae9euXXBwcED//v3x999/Q6FQ4KuvvoKnpydSUlLYzPqhQ4eWSoP59PR0FlEtU6YM+x6PHz8OPT099OjRgwUC/usCpAMAxCEioqioKOrcuTO9e/eOTp8+TU2aNKETJ07Q4MGDKTMzk9q1a0eHDx8mCwuLYr9GamoqHT16lIKDg6lp06bUuXNnWrx4MW3bto2uX79OLi4uREQ0YcIEiouLo6NHj1JsbCzZ2Nh8kM8MgHR0dDT+npWVRTExMRQZGUmRkZEUFhZGycnJlJqaSgkJCZSdnU0qlYqEy0dXV5cIRMZljMnGxobMzc3J1taWHBwcyMHBgezs7MjKyor09fW1ek9i8nt/2qBWq0kmk5Gvry+1adOG9PX1qXz58lSxYkXq1KkT/frrrzRkyBD65Zdf6NatW3TmzBn64YcfyMDAoNjnU6FQ0MSJE2n79u0kk8lo3bp1NHnyZHr48CF16NCBHB0d6dy5c2RnZ1dqn/Ozhts+Uh48eABra2u4urqy9qq//fYb85f079+/VCuVs7Oz4e3trdGz5vHjxzh16hTevHmDKlWqYNCgQaXS3uO/QGJiIpYsWYIGDRpg4MCBiI2NxebNm2FjY4OjR49i+fLlqF27NnPIl9Z2V6lUYsqUKczymzt3LoDcvk7VqlWDra0ty18qytw0vgX7j3Hy5EkYGhqifv36zHcgHkn85ZdfllouTWZmJry8vFg3vLyMGjUKjRs3xujRo1G5cuVi9bH+L3Hjxg3Url0bXbt2xdatW+Hu7o6vvvoKQG4nQ2HETWpqKg4ePIgRI0YUazBhfr4mcWP+MWPGQKFQIDk5GW3btoWRkRGLtuUnPlyAOBK2bNkCIkK3bt1YK1TBUS1cYKWVv/HNN9/Ay8sLN27cgK+vL+s86OPjAxMTE5w9k3vhjhkzBs2bN//PXqwFLf5r167Bz88Pt27dgomJCa5cuQIgt9/ymDFjAOR2EnB1dcXo0aNLNdoodIAUIntDhw5FVlYW5HI5GzoplPfw744LkFYXNPC/BLLBgwdDLpdDpVJh+vTpkgkLpbEdy8jIwPTp0+Hq6opq1arhxvUbyMnJQbt27VCmTBk0atQImzZtQo0aNTB8+HD2vKioKPzxxx//+sbl2jBnzhyWzjB16lTUqVMHQ4YMgZGREfr168dKUS5cuICaNWvi1atXpSY+s2fPlkycFa4VYQ6ZMB+Niw8XoCIJkFqlxrx589i2Kzs7Gzk5OayZFBFhyJAhLHmvpKZ0aGgoi7Rt374dpqamuHjxIpo0aQJnZ2dMmTIFEeERTHxat24NHR2dEiVLfo7k5OTg5cuXmDRpErMWg4KCYGdnh4sXLyIpKQnOzs7w9vbGpUuX0LlzZ7i4uGDnzp0AgNiY2FKpOFcoFJgxYwa7Fvr06YO0tDSo1WrMmjULRIQ5c+Zw4eECVHQBEi4apVKJSZMmMYtHqVRCoVBInI2dO3dmVdmlcbFlZmaiffv2mDdvHgCgd+/eWLFiBbs/Li4OLZq3wMiRI9GoUSM22UOtVmP58uXYuHGjJO/l38KTJ08wd+5ctG3bFhcuXIC9vT1rYQEA48ePR9u2baFWq7Fjxw7Y29sjJCQESqUSW7Zswf79+yXfT0kESC6XY/z48ewa+OKLL1iCqeALGjt27AdNLOUC9B8hOzsbEyZMABFh8uTJyMnJgVqdax0J+/5WrVqVeGIFs7zUakRFRTHfU6tWrbB27drcX+/YWLRo0QKDBw9GQkICqlSpgps3bwLIbTFrY2MDT09PVKtWDZMmTcLz588/6kSKD4FCocDUqVNRoUIF9OzZE0eOHEFOTg5++OEHVK9enVmgAQEBsLOzw71796BQKNC5c2fJlrW0fpTi4+OZb4eIMHz4cLYVF0YSif/G4QJUYrKysvDVV1+xJuKCOKxYsYL1eKlZsybu379f6tbYjBkzsGfPHkRERKB169YwMzNjM8kdHR2ZP2PRokVo06YNlEol7ty5g1mzZmH9+vXw9PTEkCFDsGfPHgQFBZVKst3HZty4cWjQoAH7//j4eERFRcHR0VHSpdDLy4ttSYOCgnDjxo1Sy6gGcgtnxaOSJk2aBIVCAZVKxYIUX375JRcfLkClj1KpZHv7nj17IikpCUDuIDmho6KNjQ0OHjxYqr+6CoUCcrkcixcvRvfu3fH69WusWbMGLi4uqFy5MlJTU5Gamgo3Nzd4enriwoULrMI7MzMTPj4+cHJygr29Pdzd3bFr1y48ePAAFy5cQGRk5D/uo0hPT8fZs2cxdepUtG/fHt26dWOTRwUePHgABwcH/LLyF3Tt2pVFtpYvXw4rKyvs27cPS5cuhaura6kUkebHvXv3UKNGDRAR9PT0sGjRIqjVamRkZLDt2Pjx4/+V3Si5AH0iqFQqLFq0iPl+BF/LxYsXJcPwli9fXur7f6F/sMAvv/wCb29vqNVqHDxwEDY2Npg6dSrq1q3LIi9ArnPbwcEB586dQ1BQEKKiotC1a1dYW1ujdu3aaNWqFU6ePIns7Gw8ffoUEeERH2wRpaSk4PDhw1i3bh3u3LkDAAh+HQxLS0uMGDECx44dw4QJE2Bubs5aYghCLLROWbNmDcLDw6FWq5GVlYWZM2fCw8MDrVq1YuH30s6vOXDgAGxtbVmBsuDQTkpKQv/+/Us8+pkLEEdrMxzI7Wiop6cHLy8vtu16/vw5WrRoIXFMCnPUPwRbtmzByJEjkZOTgyZNmmD8+PFskcfHx7P3u3btWlSrVo1ZRQkJCXB1dcWhg4fw+vVr7NmzBw8ePICvry/s7OzQoEEDtGrVClu3boVSqWQRo+TkZFy/fp2Fmf39/REaGgqVSoWIiAg8e/YMQG5j9zVr1mD69Ok4cOAAq6APDw9H06ZN0bhxYwwbNgwVKlTAr7/+CpVKhQYNGrDGcADQrVs39OnTR3LOd+3aBTc3t3xHVKelpeXbF7qkAiSXy7FgwQJWE+fi4sIyp4U5YUIRc2m1VOECxClwSyRc1AcOHEDZsmVhZWWFU6dOsV/ESZMmMee0h4cHm3r5Iayx5ORkREdHo127drh161a+j2nbti0mT57M/nb79m0YGRlhxowZuH//PvMJ7dixA9WrV8erV69w9OhRODo6YsuWLex5YWFhqFSpEu7fv4/k5GQ4ODhg3LhxAIBp06Zh8uTJiIyMhKenJ7p06YKvv/4aTk5OmD59OoDcKSHVq1dnRaj79u2Dra0toiKjsGjRIrRq1Yot4r1798LNzU3SnygxMREuLi6S96Ttd1Uc3r59y4pKiQht27Zl5Tk+Pj6oXr069PT0JD4oHnLnAvRRBEi40C5evAhnZ2cYGBhIJihs2LCBtaIoW7Ysli9f/sE63wlbEaVSqfH+3rx5A2trayaQQG4DfktLS7Rv3x6urq7YvXs3E4g2bdqwx82cOROtWrVivXlycnLQqFEj/PHHH/D19YWxsTFatWqFrKwstGjRAvv378eKFStQp04dtoW7cOECypUrh+fPn6N///4YOXIkO35yUjJcXV1x5MgR3L9/H/b29nj79i0AYNvWbfDw8GDWjvB5/vzzT7bN+pAcP36c9XCWyWSYMmUKC7MfPXoU5cqVQ9myZVkKBBcfLkD/iBgBQGBgINq0aQMiwsSJE1kXvxs3bsDb25v9gvbs2ZNtUz4Wf/31F2rXri3JU+rYsSOmTJkCIDeaJDjTBw4ciNGjR7PnLly4EA0aNJBsLcaNG4e5c+di9erV6N69O1q2bAkfHx9UrVoVr169wvDhwzFixAj2+IyMDHh4eGDfvn2YPHky2rVrJzmH9evXx+bNm5GRkQF3d3esXLkShw4dgqurqySD+GPVS8XFxWHmzJmsUNXR0ZEJdHZ2Nn766Sfo6uqiWrVquH79Ol8IXIA+je1YamoqJk7IzZCuW7cuHjx4wLYNkyZOYg3ibW1tsXHjxo8WCs/IyJD0MUpMTETFihXRoEEDbNmyBQEBAcjIyEBOTg7q1asn8cN06dJFYrEIvq9OnTphyJAh2LFjB9q1a4f58+ejefPmUCgUGDVqFPr06cMer1QqUadOHWzfvh0XL16EhYUF6zT49OlTVKxYkTmjhw4dCisrKzRt2hQbN27UsOg+tBBdunQJXl5e7AejQ4cOePHiBYBcR36XLl1AROjatesH9e1xAeIUT5RUamzYsAEmJiawsLCQzP86fPgwM+mJCN27dy+10TJFITs7G2fPnsV3332HLl26oEaNGjhx4gRSklPg4OCAHj164I8//sDEiRNhaWmp4Ve6c+cOHB0dUadOHURERGDEiBGwtbVlFef79u2DnZ0ds/QuXboEW1tbPHjwAEqlEsOHD4erqyuGDBmCypUr46uvvmJCExwcjOfPnyM76+OGsaOjozFz5kwYGxuz9rBLlixhEa2///4brq6u0NHRwbx583iODxegT5vbt2+zX9IhQ4YgIiK3fissLAyjR4+Gvr4+u9AXLlxY6o3Xi0JMTAzS09ORlpaGjRs3YsyYMWjVqhV69OjB5mCJLY/U1FTY2dmhcePGAP5XsCv4QuRyOQYOHIhKlSqhR48ecHNzw88//8yslszMTJw4cQJLlizBmTNnWKrCP+E/USqV2Lt3L6pWrcp+GNq3b8+impmZmfjxxx+hp6cHBwcH1imT+3u4AH3yxMTEYNy4cWxuuzg58dy5c2jYsCG76D09PbF79+5PcjxLftuenTt34sSJE1Cr1Xj69Cnmz58vGXyYlZWF06dPY/v27azXzqfW8+bevXvo2bMn+w7s7OywZs0a9h34+fmhVatWzHcnZJtz4eEC9Fn4hwSOHj3KRgoPHz4cISEhAIDk5GT88MMPLLlNmJj5oUL2Jf0c+VGUyRWfSvOtwMBATJ48GaampiyjediwYazbZGZmJlatWgVTU1OYm5tj7dq1zF/3X24cxgXoM0bwlQhRlR07drCtR2BgIMaMGcMS3fT19TFw4EDmmOWUDsHBwfjuu+8kgt+oUSOcOXOGPebGjRto3rw5iAjt2rVDQEBAgZYghwvQZ2UNHT9+nNUStWnTBnfu/k9krly5gs6dO0NPTw9EBCMjIwwYMKDUiin/qwQFBWH+/Pmwt7dnwlO9enVs3bqVbbdCQkIwceJE6OrqwtLSEqtWrWKOZt46lQvQv0qEkhKT8N1338HY2Bh6enqYPHmyxH9y5swZllMk1JX16tUL58+f/0+P8C0qDx8+xMSJE2FlZcXOpbOzM1asWMHmfyUmJmLZsmVsJtrw4cNZpjOHC9C/moCAAAwcOBBEBAcHByxdupQtDKVCiRMnTqBDhw7MItLT00Pjxo2xYcMGFlXjSElPT8dff/2FAQMGwMLCgglP5cqVsWLFCib0OTk52L17N4t+NWvWTFJ9z60cLkD/GU6fOs0iYh4eHli3bh0SE/43ofPixYvo378/y1EhIlSoUAFfffUVbt26xVs/INePtmzZMjbJVrjVr18fGzduRHxcfK6wK5U4fPgwmjRpwqKTmzZt4nk9XID+28jlcuzatQu1a9dmv9hr165FfHw8e4yPjw8mTpwIOzs7yfasWbNmWL58OR4/fvyf+uUODQ3F9u3b0bt3b9aLSZjC2rlzZxw8eJBtWTMyMrBz5040a9aMWZw///wzYqJ5M38uQBxGcnIyNm7ciJo1a4KIUKVKFaxatQqhoaGShbdq1So0b96cdWIkIpiYmKBt27ZYsWIFAgIC/pWW0atXr7Bjxw588cUXEiEmIri7u2P27NmSjpSxsbH4/fffmWXk5OSEH374QeJz445lLkCcfHwZe/fuRYMGDUBEKF++PCZNmoS7d++yxygUCty9exfTp09HzZo1WfsPofq+fv36mDdvHi5evIiIiIjPcpElJCTg5s2bWLFiBdq1awdLS0uJ6Dg6OuKLL77A8ePHJXPmnz59irlz57LIl7u7O9auXcsmaHA/z6cDnw3/CZOZmUlnz56lLVu20OXLl0mtVlOLFi1o1KhR1KFDB7K3t2fz5v39/ens2bN04cIFCgoKoqysLDZvvEKFCuTu7k7Nmzenhg0bkru7O9nb25OxsfEn81lzcnIoOjqaQkJCyMfHh+7du0ePHz+mt2/fklqtJiIimUxGlSpVoubNm1OXLl2oWdNm5ODoQERE6enpdPnyZdq1axedO3eOsrOzqUGDBjR+/Hjq1asXlS9fns2L19HR+W/OYf8E4QL0GQCAAgIC6MiRI7R371569+4d2djYUPt27an/gP7UsmVLsrCwICKirKwsevr0Kfn4+ND58+fpwYMHFBkZKTmelZUVubi4UOXKlaly5cpUvXp1qly5Mjk6OJKZuRmZmJh8sM+iUCgoOTmZYmNjKTg4mB4+fEiBgYEUEhJCb968obi4OCY4RETm5uZUr149atOmDTVu3Jg8PT2ZmCgUCvL396cDBw7QubPnKOhVEJmZmVGfPn1o2LBh1LRJUzI0MmTnkF30XHy4AHGKR0JCAl2+fJkOHDhA58+fJ7lcTpUqVaIOHTpQp46dqGmzpmRjY8MeHx0VTQ8fPSRfX1/y9/enhw8f0rt37yjv125oaEiWlpZka2tL9vb2ZGNjQ1ZWVuzfsmXLkqWlJZUvX54MDQ1JJpORTCYjHR0d+v+tPKnVasrKyqLU1FRKTk6m1NRUSk1NpdjYWIqNjaV3795RXFwcRUZGUnJyMqWlpWl8PisrK6pevTo1atSIGjZsSLVr16bKlSuz+7OzsykgIIDOnDlDf/31Fz1+/JjUajU1adKEBgwYQN26dSM3NzcNAeeiwwWIU8oEBQXRxYsX6eTJk3T79m2Sy+VkY2NDzZo1o1atWlGTpk2oVs1aZGBgIBGwx48f04sXL+j58+f0/PlzCgsLo9jY2HwFIS+Ghoakq6vLtjGCAKnVavZvTk4OFXZZmZmZka2tLTk5OZG7uztVr16dqlatSm5ubuTi4iJ5bGRkJPn5+dH169fpypUr9OjRIwJANWvWpB49elCnTp2oUaNGpK+vzy8KLkCcj41araagoCC6fPkyXb58me7cuUMxMTEkk8moZs2a1LRpU2rUqBHV8apDLq4uVLZsWcnzU1NTKTIykt68eUNhYWH09u1bioqKooSEBIqJiaGkpCTKycmhzMxMSk9PJ5VKRSqVilk+Arq6uiSTycjY2JhMTU3J0NCQTE1Nyc7OjszMzKhSpUrs5ubmxv6el/DwcHrx4gXdvXuX7ty5Q76+vpSUlEQGBgbk7e1N7du3p/bt21PdunWpTJky/ALgAsT5lIiJiaF79+7RtWvXyMfHh54/f04pKSlkYGBA9vb25OXlRY0aNSIPDw+qUqUKOTo6Urly5d7rs8nKyqLs7GwmQFlZWZSVlSURIl1dXTIwMCAjIyMyNTUlMzMzMjQ0JAMDAzI0NMz32FlZWRQfH0+hoaEUHBxMfn5+dO/ePQoMDKSUlBQiIqpUqRLVq1ePWrZsSW3btqUqlauQnr4e/5K5AHE+B5QKJYWGhTKL4u7du/Tq1SuKj4+nrKwsMjAwIEtLS3J0dCQ3NzeqWLEiubm5kZOTE5UvX57Mzc2Z38fQ0FCryJlKpaLMzEzKzs6m9PR0SkxMpJSUFIqKiqJ3795RSEgIvX37lt6+fUsxMTGUkpJCAMjc3JwcHR3J29ubmjZtSl5eXuTu7q4hjtynwwWI8xmQ30IFQAkJCRQZGUmvXr2iFy9e0JMnT+jly5cUHh5OKSkppFKp2OONjY3JxMSEjI2NqUyZMmRmZkampqZsuyVsAQGQUqkkhUJBGRkZlJycTJmZmZSRkUEZGRnstXV1dcnExIRF4qpVq0YeHh7k4eFBbm5uWqUHcAHiAsT5l6FQKJjPJyYmhmJjYykuLo5iY2MpOjqaUlNTKS0tjZKSkkgul5NSqWQ+ICEiZmBgQGXKlCFzc3MmWA4ODmRtbU3W1tZka2tL1tbWZGdnRxYWFmRqaspPPBcgLkAc7VGpVJSTk0NKpfJ/F9H/R8P09fVJX1+fWyccLkAcDufTR8ZPAYfD4QLE4XC4AHE4HA4XIA6HwwWIw+FwuABxOBwuQBwOh8MFiMPhcAHicDgcLkAcDocLEIfD4XAB4nA4XIA4HA6HCxCHw+ECxOFwOFyAOBwOFyAOh8MFiMPhcLgAcTgcLkAcDofDBYjD4XAB4nA4HC5AHA6HCxCHw+FwAeJwOFyAOBwOhwsQh8PhAsThcDhcgDgcDhcgDofD4QLE4XC4AHE4HA4XIA6HwwWIw+FwAeJwOBwuQBwOhwsQh8PhcAHicDhcgDgcDocLEIfD4QLE4XA4XIA4HA4XIA6Hw+ECxOFwuABxOBwOFyAOh8MFiMPhcLgAcTgcLkAcDocLEIfD4XAB4nA4XIA4HA6HCxCHw+ECxOFwOFyAOBwOFyAOh8PhAsThcLgAcTgcDhcgDofDBYjD4XC4AHE4HC5AHA6HwwWIw+FwAeJwOBwuQBwOhwsQh8PhAsThcDhcgDgcDhcgDofD4QLE4XC4AHE4HA4XIA6HwwWIw+FwuABxOBwuQBwOh8MFiMPhcAHicDgcLkAcDocLEIfD4XAB4nA4XIA4HA4XIA6Hw+ECxOFwuABxOBwOFyAOh8MFiMPhcLgAcTgcLkAcDofDBYjD4Xze/B9B+V8KfBH20QAAAABJRU5ErkJggg==";
+
+/* =====================================================================
+   CONFIG — replace all demo business data here
+   ===================================================================== */
+const CONFIG = {
+  brand: "Vintage Furniture",
+  tagline: "Designed for Comfort. Crafted for Life.",
+  phone: "9876543210",
+  whatsappNumber: "919876543210", // digits only, country code first
+  email: "hello@vintagefurniture.in",
+  address: "142 Linking Road, Bandra West, Mumbai 400050",
+  whatsappDefaultMessage: "Hi Vintage Furniture, I am interested in your furniture collection. Please share more details.",
+  instagramUrl: "https://www.instagram.com/vintagefurnitureindia",
+  instagramHandle: "@vintagefurnitureindia",
+  facebookUrl: "https://www.facebook.com/vintage_furniture_",
+  facebookHandle: "@vintage_furniture_",
+  /* Where enquiry / catalogue / contact form leads get emailed.
+     Uses FormSubmit (https://formsubmit.co) — a free, no-signup form
+     backend. Replace with your real business email, then complete the
+     one-time activation email FormSubmit sends on first submission. */
+  leadsEmail: "hello@vintagefurniture.in"
+};
+
+const CATEGORIES = [
+  { name:"Sofa", desc:"Luxury sofas, sectional sofas, sofa sets and custom sofas.", img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=900&auto=format&fit=crop" },
+  { name:"Chairs", desc:"Accent chairs, lounge chairs, dining chairs and office chairs.", img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=900&auto=format&fit=crop" },
+  { name:"Sofa Cum Bed", desc:"Space-saving sofa cum beds designed for modern homes.", img:"https://images.unsplash.com/photo-1586105251261-72a756497a11?q=80&w=900&auto=format&fit=crop" },
+  { name:"Coffee Tables", desc:"Modern coffee tables, center tables and side tables.", img:"https://images.unsplash.com/photo-1541558869434-2840d308329a?q=80&w=900&auto=format&fit=crop" },
+  { name:"Dining Furniture", desc:"Dining tables, dining chairs and complete dining sets.", img:"https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=900&auto=format&fit=crop" },
+  { name:"Beds", desc:"Modern beds, upholstered beds and premium bedroom furniture.", img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=900&auto=format&fit=crop" },
+  { name:"Wardrobes", desc:"Modern wardrobes and customized storage solutions.", img:"https://images.unsplash.com/photo-1615874959474-d609969a20ed?q=80&w=900&auto=format&fit=crop" },
+  { name:"Office Furniture", desc:"Office chairs, workstations, tables and commercial furniture.", img:"https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=900&auto=format&fit=crop" }
+];
+
+const PRODUCTS = [
+  // SOFAS — 8 cards
+  { name:"Milano Luxury Sofa", cat:"Sofa", style:"Modern Luxury", price:"Get Price", desc:"A deep-seated three-seater designed for comfort and elegant living spaces.", img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Solid Hardwood"],["Upholstery","Premium Fabric"],["Seating","3-Seater"],["Finish","Custom Options"]] },
+{ name:"Roma Sectional Sofa", cat:"Sofa", style:"Contemporary", price:"Get Price", desc:"A spacious sectional sofa with a clean silhouette for modern interiors.", img:"image1.png", specs:[["Frame","Hardwood"],["Upholstery","Premium Fabric"],["Seating","L-Shape"],["Finish","Custom Options"]] },  { name:"Aura Modular Sofa", cat:"Sofa", style:"Minimal Modern", price:"Get Price", desc:"Flexible modular seating designed to adapt beautifully to your space.", img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Engineered Wood"],["Upholstery","Fabric"],["Seating","Modular"],["Finish","Custom Options"]] },
+  { name:"Monaco Lounge Sofa", cat:"Sofa", style:"Premium Lounge", price:"Get Price", desc:"Relaxed proportions and plush cushioning for everyday comfort.", img:"https://images.unsplash.com/photo-1549497538-303791108f95?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Hardwood"],["Upholstery","Soft Fabric"],["Seating","3-Seater"],["Finish","Custom Options"]] },
+  { name:"Osaka Corner Sofa", cat:"Sofa", style:"Urban Modern", price:"Get Price", desc:"A practical corner sofa that maximizes seating without compromising style.", img:"https://images.unsplash.com/photo-1550254478-ead40cc54513?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Solid Wood"],["Upholstery","Fabric"],["Seating","Corner"],["Finish","Custom Options"]] },
+  { name:"Vienna Curved Sofa", cat:"Sofa", style:"Designer", price:"Get Price", desc:"Soft curves and premium upholstery create a sophisticated focal point.", img:"https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Hardwood"],["Upholstery","Boucle Fabric"],["Seating","3-Seater"],["Finish","Custom Options"]] },
+{ name:"Nova Compact Sofa", cat:"Sofa", style:"Space Saving", price:"Get Price", desc:"Compact, comfortable and ideal for apartments and smaller living rooms.", img:"sofa.png", specs:[["Frame","Solid Wood"],["Upholstery","Fabric"],["Seating","2-Seater"],["Finish","Custom Options"]] },  // CHAIRS — 8 cards
+{ name:"Osla Accent Chair", cat:"Sofa", style:"Space Saving", price:"Get Price", desc:"Compact, comfortable and ideal for apartments and smaller living rooms.", img:"photo.png", specs:[["Frame","Solid Wood"],["Upholstery","Fabric"],["Seating","2-Seater"],["Finish","Custom Options"]] },  { name:"Luxe Lounge Chair", cat:"Chair", style:"Modern Luxury", price:"Get Price", desc:"A relaxed lounge chair made for reading corners and elegant spaces.", img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Solid Wood"],["Upholstery","Premium Fabric"],["Style","Lounge"],["Finish","Custom Options"]] },
+  { name:"Verona Wing Chair", cat:"Chair", style:"Classic", price:"Get Price", desc:"A refined wing chair that adds character and comfort to any room.", img:"https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Hardwood"],["Upholstery","Fabric"],["Style","Wing Chair"],["Finish","Custom Options"]] },
+  { name:"Milan Dining Chair", cat:"Chair", style:"Modern Dining", price:"Get Price", desc:"A sleek dining chair designed for comfortable everyday seating.", img:"https://images.unsplash.com/photo-1549497538-303791108f95?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Solid Wood"],["Upholstery","Fabric"],["Style","Dining"],["Finish","Custom Options"]] },
+  { name:"Aura Arm Chair", cat:"Chair", style:"Minimal", price:"Get Price", desc:"Clean lines and supportive arms make this chair both stylish and practical.", img:"https://images.unsplash.com/photo-1538688423619-a81d3f23454b?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Wood"],["Upholstery","Premium Fabric"],["Style","Arm Chair"],["Finish","Custom Options"]] },
+  { name:"Royal Club Chair", cat:"Chair", style:"Premium", price:"Get Price", desc:"Deep cushioning and a timeless profile for premium comfort.", img:"https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Hardwood"],["Upholstery","Leather Look"],["Style","Club Chair"],["Finish","Custom Options"]] },
+  { name:"Nova Office Chair", cat:"Chair", style:"Functional", price:"Get Price", desc:"Comfort-focused seating suitable for modern workspaces.", img:"https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=900&auto=format&fit=crop", specs:[["Frame","Metal"],["Upholstery","Fabric"],["Style","Office"],["Finish","Custom Options"]] },
+{ name:"Coco Occasional Chair", cat:"Chair", style:"Designer", price:"Get Price", desc:"A compact occasional chair that brings texture and personality to interiors.", img:"im.png", specs:[["Frame","Wood"],["Upholstery","Boucle"],["Style","Occasional"],["Finish","Custom Options"]] },
+  // SOFA CUM BED — 8 cards
+  { name:"Verona Sofa Cum Bed", cat:"Sofa Cum Bed", style:"Space Saving", price:"Get Price", desc:"Converts from a compact sofa into a comfortable bed in seconds.", img:"https://images.unsplash.com/photo-1586105251261-72a756497a11?q=80&w=900&auto=format&fit=crop", specs:[["Mechanism","Pull-out"],["Sleeping Size","Custom"],["Upholstery","Fabric"],["Storage","Optional"]] },
+  { name:"Nova Fold Sofa Bed", cat:"Sofa Cum Bed", style:"Modern", price:"Get Price", desc:"A practical fold-out design for homes that need flexible furniture.", img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=900&auto=format&fit=crop", specs:[["Mechanism","Fold-out"],["Sleeping Size","Custom"],["Upholstery","Fabric"],["Storage","Optional"]] },
+{ name:"Luna Storage Bed", cat:"Bedroom", style:"Functional", price:"Get Price", desc:"A practical storage bed designed to maximize bedroom space.", img:"imm.png", specs:[["Size","King"],["Storage","Hydraulic"],["Material","Wood"],["Finish","Custom Options"]] },  { name:"Milan Day Bed Sofa", cat:"Sofa Cum Bed", style:"Contemporary", price:"Get Price", desc:"A stylish daybed solution for guest rooms and compact spaces.", img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=900&auto=format&fit=crop", specs:[["Mechanism","Day Bed"],["Sleeping Size","Custom"],["Upholstery","Fabric"],["Finish","Custom Options"]] },
+  { name:"Aura Convertible Sofa", cat:"Sofa Cum Bed", style:"Minimal", price:"Get Price", desc:"Simple conversion and clean design for modern apartment living.", img:"https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=900&auto=format&fit=crop", specs:[["Mechanism","Convertible"],["Upholstery","Fabric"],["Seating","3-Seater"],["Finish","Custom Options"]] },
+{ name:"Roma Pull Out Sofa Bed", cat:"Sofa Cum Bed", style:"Urban", price:"Get Price", desc:"A generous pull-out bed mechanism paired with comfortable sofa seating.", img:"picture.png", specs:[["Mechanism","Pull-out"],["Sleeping Size","Custom"],["Upholstery","Premium Fabric"],["Finish","Custom Options"]] },  { name:"Oslo Compact Sofa Bed", cat:"Sofa Cum Bed", style:"Compact", price:"Get Price", desc:"A compact solution for studios, guest rooms and smaller homes.", img:"https://images.unsplash.com/photo-1550254478-ead40cc54513?q=80&w=900&auto=format&fit=crop", specs:[["Mechanism","Fold-out"],["Seating","2-Seater"],["Upholstery","Fabric"],["Finish","Custom Options"]] },
+  { name:"Monaco Premium Sofa Bed", cat:"Sofa Cum Bed", style:"Luxury", price:"Get Price", desc:"Premium cushioning and a smooth conversion mechanism in one elegant design.", img:"https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=900&auto=format&fit=crop", specs:[["Mechanism","Convertible"],["Upholstery","Premium Fabric"],["Storage","Optional"],["Finish","Custom Options"]] },
+
+  // COFFEE TABLES — 8 cards
+  { name:"Nova Coffee Table", cat:"Coffee Table", style:"Minimal Modern", price:"Get Price", desc:"A low-profile coffee table with a refined modern finish.", img:"https://images.unsplash.com/photo-1541558869434-2840d308329a?q=80&w=900&auto=format&fit=crop", specs:[["Top","Premium Finish"],["Base","Metal / Wood"],["Style","Modern"],["Finish","Custom Options"]] },
+  { name:"Oslo Center Table", cat:"Coffee Table", style:"Scandinavian", price:"Get Price", desc:"Clean proportions and practical styling for contemporary living rooms.", img:"https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=900&auto=format&fit=crop", specs:[["Top","Wood"],["Base","Wood"],["Style","Center Table"],["Finish","Custom Options"]] },
+  { name:"Milan Marble Table", cat:"Coffee Table", style:"Luxury", price:"Get Price", desc:"A premium statement table with an elegant marble-look surface.", img:"https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=900&auto=format&fit=crop", specs:[["Top","Marble Look"],["Base","Metal"],["Style","Luxury"],["Finish","Custom Options"]] },
+  { name:"Aura Nesting Tables", cat:"Coffee Table", style:"Space Saving", price:"Get Price", desc:"Flexible nesting tables that can be arranged to suit your space.", img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=900&auto=format&fit=crop", specs:[["Set","2 Pieces"],["Material","Wood / Metal"],["Style","Nesting"],["Finish","Custom Options"]] },
+  { name:"Roma Round Table", cat:"Coffee Table", style:"Contemporary", price:"Get Price", desc:"A soft round profile for relaxed and modern interiors.", img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=900&auto=format&fit=crop", specs:[["Shape","Round"],["Top","Wood"],["Base","Metal"],["Finish","Custom Options"]] },
+  { name:"Verona Glass Table", cat:"Coffee Table", style:"Premium", price:"Get Price", desc:"A sleek glass-top design with a sophisticated contemporary base.", img:"https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=900&auto=format&fit=crop", specs:[["Top","Glass"],["Base","Metal"],["Style","Modern"],["Finish","Custom Options"]] },
+  { name:"Luna Storage Table", cat:"Coffee Table", style:"Functional", price:"Get Price", desc:"A practical coffee table with integrated storage for everyday living.", img:"https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=900&auto=format&fit=crop", specs:[["Storage","Integrated"],["Top","Wood"],["Style","Functional"],["Finish","Custom Options"]] },
+{ name:"Monaco Designer Table", cat:"Bedroom", style:"Minimal", price:"Get Price", desc:"A clean-lined platform bed for calm and contemporary bedrooms.", img:"image.png", specs:[["Size","Queen / King"],["Material","Wood"],["Storage","Optional"],["Finish","Custom Options"]] },
+  // DINING — 8 cards
+  { name:"Windsor Dining Set", cat:"Dining", style:"Premium Classic", price:"Get Price", desc:"A complete dining set designed for comfortable everyday gatherings.", img:"https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=900&auto=format&fit=crop", specs:[["Seating","6-Seater"],["Material","Solid Wood"],["Style","Classic"],["Finish","Custom Options"]] },
+  { name:"Milan 6 Seater Dining", cat:"Dining", style:"Modern", price:"Get Price", desc:"A modern six-seater set with clean lines and comfortable chairs.", img:"https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?q=80&w=900&auto=format&fit=crop", specs:[["Seating","6-Seater"],["Material","Wood"],["Style","Modern"],["Finish","Custom Options"]] },
+  { name:"Oslo Round Dining Set", cat:"Dining", style:"Scandinavian", price:"Get Price", desc:"A welcoming round dining set ideal for contemporary homes.", img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=900&auto=format&fit=crop", specs:[["Seating","4-Seater"],["Shape","Round"],["Material","Wood"],["Finish","Custom Options"]] },
+  { name:"Verona Marble Dining", cat:"Dining", style:"Luxury", price:"Get Price", desc:"An elegant dining table with a premium marble-look top.", img:"https://images.unsplash.com/photo-1604578762246-41134e37f9cc?q=80&w=900&auto=format&fit=crop", specs:[["Seating","6-Seater"],["Top","Marble Look"],["Base","Metal"],["Finish","Custom Options"]] },
+  { name:"Aura Compact Dining", cat:"Dining", style:"Space Saving", price:"Get Price", desc:"A compact dining solution for apartments and smaller spaces.", img:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=900&auto=format&fit=crop", specs:[["Seating","4-Seater"],["Material","Wood"],["Style","Compact"],["Finish","Custom Options"]] },
+  { name:"Roma Extendable Dining", cat:"Dining", style:"Functional", price:"Get Price", desc:"An extendable table that adapts easily for family meals and guests.", img:"https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?q=80&w=900&auto=format&fit=crop", specs:[["Seating","4-8 Seater"],["Mechanism","Extendable"],["Material","Wood"],["Finish","Custom Options"]] },
+  { name:"Luna Dining Bench Set", cat:"Dining", style:"Contemporary", price:"Get Price", desc:"A stylish dining set combining chairs and bench seating.", img:"https://images.unsplash.com/photo-1565538810643-b5bdb714032a?q=80&w=900&auto=format&fit=crop", specs:[["Seating","6-Seater"],["Material","Wood"],["Style","Bench Set"],["Finish","Custom Options"]] },
+  { name:"Monaco Designer Dining", cat:"Dining", style:"Designer", price:"Get Price", desc:"A premium dining set created to become the centerpiece of your home.", img:"https://images.unsplash.com/photo-1556912167-f556f1f39fdf?q=80&w=900&auto=format&fit=crop", specs:[["Seating","6-Seater"],["Material","Premium Mix"],["Style","Designer"],["Finish","Custom Options"]] },
+
+  // BEDS — 8 cards
+  { name:"Royale Upholstered Bed", cat:"Bedroom", style:"Luxury Modern", price:"Get Price", desc:"A premium upholstered bed with a statement headboard and storage option.", img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=900&auto=format&fit=crop", specs:[["Size","King"],["Headboard","Upholstered"],["Storage","Optional"],["Finish","Custom Options"]] },
+{ name:"Milan Platform Bed", cat:"Bedroom", style:"Minimal", price:"Get Price", desc:"A clean-lined platform bed for calm and contemporary bedrooms.", img:"white.png", specs:[["Size","Queen / King"],["Material","Wood"],["Storage","Optional"],["Finish","Custom Options"]] },  { name:"Oslo Storage Bed", cat:"Bedroom", style:"Functional", price:"Get Price", desc:"A practical storage bed designed to maximize bedroom space.", img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=900&auto=format&fit=crop", specs:[["Size","King"],["Storage","Hydraulic"],["Material","Wood"],["Finish","Custom Options"]] },
+{ name:"Verona Wingback Bed", cat:"Bedroom", style:"Classic Luxury", price:"Get Price", desc:"A tall upholstered headboard brings a refined luxury feel to the room.", img:"bigbed.png", specs:[["Size","King"],["Headboard","Wingback"],["Upholstery","Fabric"],["Finish","Custom Options"]] },  { name:"Aura Panel Bed", cat:"Bedroom", style:"Modern", price:"Get Price", desc:"A contemporary panel bed with balanced proportions and a warm finish.", img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=900&auto=format&fit=crop", specs:[["Size","Queen / King"],["Material","Wood"],["Style","Panel"],["Finish","Custom Options"]] },
+  { name:"Roma Hydraulic Bed", cat:"Bedroom", style:"Premium", price:"Get Price", desc:"A premium bed with convenient hydraulic storage beneath the mattress.", img:"https://images.unsplash.com/photo-1615874959474-d609969a20ed?q=80&w=900&auto=format&fit=crop", specs:[["Size","King"],["Storage","Hydraulic"],["Material","Engineered Wood"],["Finish","Custom Options"]] },
+  { name:"Luna Canopy Bed", cat:"Bedroom", style:"Designer", price:"Get Price", desc:"A dramatic designer bed that creates a luxurious bedroom centerpiece.", img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=900&auto=format&fit=crop", specs:[["Size","King"],["Style","Canopy"],["Material","Wood"],["Finish","Custom Options"]] },
+{ name:"Monaco Premium Bed", cat:"Bedroom", style:"Luxury", price:"Get Price", desc:"Plush upholstery and refined details combine for elevated comfort.", img:"img.png", specs:[["Size","King"],["Headboard","Upholstered"],["Storage","Optional"],["Finish","Custom Options"]] },];
+
+const WHY = [
+  { title:"Premium Craftsmanship", desc:"Carefully crafted furniture with attention to detail.", icon:"hammer" },
+  { title:"Custom Designs", desc:"Furniture solutions according to your space and requirements.", icon:"ruler" },
+  { title:"Premium Materials", desc:"Quality materials selected for durability and comfort.", icon:"layers" },
+  { title:"Modern Designs", desc:"Contemporary designs for modern interiors.", icon:"shape" },
+  { title:"Pan-India Delivery", desc:"Furniture delivery solutions across India.", icon:"truck" },
+  { title:"Trusted Service", desc:"Professional assistance from selection to delivery.", icon:"shield" }
+];
+
+const ICONS = {
+  hammer:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>',
+  ruler:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>',
+  layers:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>',
+  shape:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="8" height="8" rx="1"/><circle cx="17" cy="7" r="4"/><path d="M3 21v-4a4 4 0 0 1 4-4h2"/><path d="M14 21v-3a3 3 0 0 1 3-3h3"/></svg>',
+  truck:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a2 2 0 0 0-.6-1.42L18 9h-4v8h1"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>',
+  shield:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>'
+};
+
+const TESTIMONIALS = [
+  { text:"Excellent sofa quality and very premium finishing. The team understood exactly what we wanted.", name:"Rahul Sharma", city:"Mumbai" },
+  { text:"Beautiful design, comfortable furniture and professional service from start to finish.", name:"Priya Mehta", city:"Pune" },
+  { text:"Our dining set looks like it belongs in a design magazine. Delivery and installation were seamless.", name:"Arjun Nair", city:"Bengaluru" },
+  { text:"Custom wardrobe fit our awkward corner perfectly. Genuinely impressed by the attention to detail.", name:"Sana Khan", city:"Delhi" }
+];
+
+const INSTA_IMAGES = [
+  "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=500&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=500&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=500&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=500&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=500&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=500&auto=format&fit=crop"
+];
+
+const CATALOGUES = [
+  { name:"Sofa Catalogue", count:"32 Products", img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=700&auto=format&fit=crop" },
+  { name:"Chair Catalogue", count:"18 Products", img:"https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=700&auto=format&fit=crop" },
+  { name:"Dining Catalogue", count:"14 Products", img:"https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=700&auto=format&fit=crop" },
+  { name:"Bedroom Catalogue", count:"21 Products", img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=700&auto=format&fit=crop" },
+  { name:"Office Furniture Catalogue", count:"16 Products", img:"https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=700&auto=format&fit=crop" },
+  { name:"Complete Furniture Catalogue", count:"120+ Products", img:"https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=700&auto=format&fit=crop" }
+];
+
+/* =====================================================================
+   IMAGE RESILIENCE — every <img> on the page gets a no-referrer policy
+   (avoids hotlink/referer blocks some networks apply) and, if it still
+   fails to load, swaps to an on-brand placeholder instead of a broken
+   icon. Safe to call repeatedly; already-wired images are skipped.
+   ===================================================================== */
+function furniturePlaceholderSVG(label){
+  const safeLabel = String(label || "Vintage Furniture").slice(0, 42).replace(/[<>&]/g, "");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#E8DED0"/>
+    <g transform="translate(200,132)" fill="none" stroke="#B89B5E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-72 -6 v-18 a12 12 0 0 1 12 -12 h120 a12 12 0 0 1 12 12 v18"/>
+      <rect x="-72" y="-6" width="168" height="52" rx="10"/>
+      <path d="M-72 46 v22 M96 46 v22"/>
+    </g>
+    <text x="200" y="234" font-family="Georgia, serif" font-size="15" fill="#8a867c" text-anchor="middle">${safeLabel}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+function applyImageResilience(root){
+  (root || document).querySelectorAll("img:not([data-resilient])").forEach(img=>{
+    img.dataset.resilient = "1";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", function onErr(){
+      img.removeEventListener("error", onErr);
+      img.src = furniturePlaceholderSVG(img.dataset.fallbackLabel || img.alt);
+    });
+  });
+}
+
+/* =====================================================================
+   INIT — populate header/footer contact data from CONFIG
+   ===================================================================== */
+document.getElementById("contactPhone").textContent = CONFIG.phone;
+document.getElementById("contactEmail").textContent = CONFIG.email;
+document.getElementById("contactAddress").textContent = CONFIG.address;
+document.querySelectorAll(".footer-phone").forEach(el => el.textContent = CONFIG.phone);
+
+/* Logo: set once from the embedded data URI (self-contained, never a broken image) */
+["headerLogoImg","aboutLogoImg"].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.src = LOGO_DATA_URI;
+});
+
+/* About Us image/card: full keyboard accessibility.
+   Native <a href> already activates on Enter; Space normally just
+   scrolls the page on a link, so we explicitly make Space activate it too. */
+document.querySelectorAll(".about-img").forEach(link=>{
+  link.addEventListener("keydown", (e)=>{
+    if(e.key === " " || e.key === "Spacebar"){
+      e.preventDefault();
+      link.click();
+    }
+  });
+});
+
+function waLink(msg){
+  return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+}
+["waHeaderBtn","waMobileBtn","waFloat","waFinalBtn","footerWaText"].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el){ el.href = waLink(CONFIG.whatsappDefaultMessage); el.target = "_blank"; el.rel = "noopener noreferrer"; }
+});
+const footerInstagram = document.getElementById("footerInstagram");
+if(footerInstagram) footerInstagram.href = CONFIG.instagramUrl;
+const footerFacebook = document.getElementById("footerFacebook");
+if(footerFacebook) footerFacebook.href = CONFIG.facebookUrl;
+
+/* =====================================================================
+   RENDER: Categories
+   ===================================================================== */
+const catGrid = document.getElementById("catGrid");
+const footerCatList = document.getElementById("footerCatList");
+CATEGORIES.forEach(c=>{
+  const card = document.createElement("div");
+  card.className = "cat-card reveal";
+  card.innerHTML = `
+    <img loading="lazy" src="${c.img}" alt="${c.name} — Vintage Furniture">
+    <div class="cat-info">
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <span class="cat-btn">View Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>`;
+  card.addEventListener("click", ()=> filterAndScrollTo(c.name));
+  catGrid.appendChild(card);
+
+  const li = document.createElement("li");
+  li.innerHTML = `<a href="#products">${c.name}</a>`;
+  li.querySelector("a").addEventListener("click",(e)=>{ e.preventDefault(); filterAndScrollTo(c.name); });
+  footerCatList.appendChild(li);
+});
+applyImageResilience(catGrid);
+
+/* =====================================================================
+   RENDER: Why Choose
+   ===================================================================== */
+const whyGrid = document.getElementById("whyGrid");
+WHY.forEach(w=>{
+  const el = document.createElement("div");
+  el.className = "why-item reveal";
+  el.innerHTML = `<div class="icon">${ICONS[w.icon]}</div><h3>${w.title}</h3><p>${w.desc}</p>`;
+  whyGrid.appendChild(el);
+});
+
+/* =====================================================================
+   RENDER: Products + Filtering
+   ===================================================================== */
+const productGrid = document.getElementById("productGrid");
+function renderProducts(filter){
+  productGrid.innerHTML = "";
+  const filtered = filter === "All" ? PRODUCTS : PRODUCTS.filter(p=>p.cat===filter);
+  if(filtered.length === 0){
+    productGrid.innerHTML = `<p style="grid-column:1/-1; color:#8a867c; text-align:center; padding:40px 0;">No products found in this category yet. Please check back soon.</p>`;
+    return;
+  }
+  filtered.forEach((p,i)=>{
+    const card = document.createElement("div");
+    card.className = "product-card reveal in";
+    card.innerHTML = `
+      <div class="thumb"><img loading="lazy" src="${p.img}" alt="${p.name}"><span class="tag">${p.style}</span></div>
+      <div class="body">
+        <div class="cat">${p.cat}</div>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="price-row"><span class="price">${p.price}</span></div>
+        <div class="cta-row">
+          <button class="btn btn-outline-dark btn-view" data-idx="${PRODUCTS.indexOf(p)}">View Details</button>
+          <button class="btn btn-primary btn-wa" data-name="${p.name}">Enquire</button>
+        </div>
+      </div>`;
+    productGrid.appendChild(card);
+  });
+  productGrid.querySelectorAll(".btn-view").forEach(b=>b.addEventListener("click", ()=> openProductModal(PRODUCTS[+b.dataset.idx])));
+  productGrid.querySelectorAll(".btn-wa").forEach(b=>b.addEventListener("click", ()=>{
+    window.open(waLink(`Hi Vintage Furniture, I'd like to enquire about the ${b.dataset.name}.`), "_blank");
+  }));
+  applyImageResilience(productGrid);
+}
+renderProducts("All");
+
+const filterPills = document.getElementById("filterPills");
+filterPills.addEventListener("click",(e)=>{
+  const btn = e.target.closest(".pill");
+  if(!btn) return;
+  filterPills.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  renderProducts(btn.dataset.filter);
+});
+
+function filterAndScrollTo(categoryName){
+  // map category card names to filter pill values (some names differ slightly)
+  const map = { "Sofa":"Sofa","Chairs":"Chair","Sofa Cum Bed":"Sofa Cum Bed","Coffee Tables":"Coffee Table",
+    "Dining Furniture":"Dining","Beds":"Bedroom","Wardrobes":"All","Office Furniture":"All" };
+  const target = map[categoryName] ?? "All";
+  const pill = [...filterPills.querySelectorAll(".pill")].find(p=>p.dataset.filter===target) || filterPills.querySelector('[data-filter="All"]');
+  filterPills.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
+  pill.classList.add("active");
+  renderProducts(target);
+  scrollToSection("products");
+}
+document.querySelectorAll("[data-filter-link]").forEach(el=>{
+  el.addEventListener("click",(e)=>{ e.preventDefault(); filterAndScrollTo(el.dataset.filterLink); });
+});
+
+/* =====================================================================
+   RENDER: Catalogue PDF cards (dark section)
+   ===================================================================== */
+const pdfGrid = document.getElementById("pdfGrid");
+CATALOGUES.forEach(c=>{
+  const el = document.createElement("div");
+  el.className = "pdf-card reveal";
+  el.innerHTML = `
+    <div class="cover"><img loading="lazy" src="${c.img}" alt="${c.name}"></div>
+    <div class="info">
+      <h4>${c.name}</h4>
+      <span class="count">${c.count}</span>
+      <button class="btn btn-gold" data-open-lead data-catalogue="${c.name}">Download PDF</button>
+    </div>`;
+  pdfGrid.appendChild(el);
+});
+applyImageResilience(pdfGrid);
+
+/* =====================================================================
+   RENDER: Testimonials slider
+   ===================================================================== */
+const testiSlides = document.getElementById("testiSlides");
+const testiNav = document.getElementById("testiNav");
+TESTIMONIALS.forEach((t,i)=>{
+  const s = document.createElement("div");
+  s.className = "testi-slide" + (i===0 ? " active" : "");
+  s.innerHTML = `<div class="stars">★★★★★</div><blockquote>"${t.text}"</blockquote><cite>— ${t.name}, ${t.city}</cite>`;
+  testiSlides.appendChild(s);
+  const dot = document.createElement("button");
+  dot.className = "testi-dot" + (i===0 ? " active" : "");
+  dot.setAttribute("aria-label", `Show testimonial ${i+1}`);
+  dot.addEventListener("click", ()=> showTesti(i));
+  testiNav.appendChild(dot);
+});
+let testiIndex = 0;
+function showTesti(i){
+  testiIndex = i;
+  testiSlides.querySelectorAll(".testi-slide").forEach((s,idx)=>s.classList.toggle("active", idx===i));
+  testiNav.querySelectorAll(".testi-dot").forEach((d,idx)=>d.classList.toggle("active", idx===i));
+}
+setInterval(()=>{ showTesti((testiIndex+1) % TESTIMONIALS.length); }, 6000);
+
+/* =====================================================================
+   RENDER: Instagram grid
+   ===================================================================== */
+const instaGrid = document.getElementById("instaGrid");
+INSTA_IMAGES.forEach(src=>{
+  const el = document.createElement("div");
+  el.className = "insta-item";
+  el.innerHTML = `<img loading="lazy" src="${src}" alt="Vintage Furniture styled interior">`;
+  instaGrid.appendChild(el);
+});
+applyImageResilience(instaGrid);
+
+/* =====================================================================
+   HEADER: scroll state, active link, smooth scroll, mobile menu
+   ===================================================================== */
+const header = document.getElementById("siteHeader");
+window.addEventListener("scroll", ()=>{
+  header.classList.toggle("scrolled", window.scrollY > 60);
+}, { passive:true });
+
+/* -- All in-page navigation goes through this. Never opens a new tab/window. -- */
+function prefersReducedMotion(){
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function scrollToSection(id){
+  if(!id) return;
+  const el = document.getElementById(id);
+  if(!el) return;
+  const headerOffset = header.offsetHeight + 16;
+  const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+  window.scrollTo({ top: Math.max(top, 0), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+
+/* Delegated handler: every same-page "#section" link on the site (nav, footer,
+   logo, "Explore Collection", "View Sofas", skip link, etc.) is intercepted
+   here so it always smooth-scrolls within this page and NEVER opens an
+   external URL or a new tab. WhatsApp links are real external hrefs
+   (https://wa.me/...) by the time they're clicked, so this selector — which
+   only matches hrefs starting with "#" — never touches them. */
+document.addEventListener("click", (e)=>{
+  const link = e.target.closest('a[href^="#"]');
+  if(!link) return;
+  if(e.defaultPrevented) return; // a more specific handler (e.g. data-filter-link) already dealt with this click
+  e.preventDefault();
+  const id = link.getAttribute("href").slice(1);
+  if(id) scrollToSection(id);
+  if(mobileNav.classList.contains("open")) toggleMobileNav(false);
+});
+
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const mobileNav = document.getElementById("mobileNav");
+function toggleMobileNav(force){
+  const open = force !== undefined ? force : !mobileNav.classList.contains("open");
+  mobileNav.classList.toggle("open", open);
+  hamburgerBtn.classList.toggle("open", open);
+  hamburgerBtn.setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
+}
+hamburgerBtn.addEventListener("click", ()=> toggleMobileNav());
+document.querySelectorAll(".mnav-link").forEach(a=> a.addEventListener("click", ()=> toggleMobileNav(false)));
+
+// active nav link on scroll
+const sections = ["home","categories","products","catalogue","about","contact"].map(id=>document.getElementById(id));
+const navLinks = document.querySelectorAll(".nav-link");
+const navObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove("active"));
+      const match = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if(match) match.classList.add("active");
+    }
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s=> s && navObserver.observe(s));
+
+/* =====================================================================
+   REVEAL-ON-SCROLL animations
+   ===================================================================== */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add("in"); revealObserver.unobserve(entry.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el=> revealObserver.observe(el));
+// re-observe dynamically-added product cards each render
+const productObserver = new MutationObserver(()=>{
+  productGrid.querySelectorAll(".reveal:not(.in)").forEach(el=>revealObserver.observe(el));
+});
+productObserver.observe(productGrid, { childList:true });
+
+/* =====================================================================
+   ANIMATED COUNTERS
+   ===================================================================== */
+const counters = document.querySelectorAll("[data-count]");
+const counterObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c=>counterObserver.observe(c));
+function animateCounter(el){
+  const target = parseInt(el.dataset.count, 10);
+  const suffix = el.dataset.suffix || "";
+  const duration = 1400;
+  const start = performance.now();
+  function tick(now){
+    const progress = Math.min((now-start)/duration, 1);
+    const eased = 1 - Math.pow(1-progress, 3);
+    el.textContent = Math.round(eased * target).toLocaleString("en-IN") + suffix;
+    if(progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* =====================================================================
+   MODALS: generic open/close
+   ===================================================================== */
+function openModal(el){ el.classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeModal(el){ el.classList.remove("open"); document.body.style.overflow = ""; }
+document.querySelectorAll("[data-close-modal]").forEach(btn=>{
+  btn.addEventListener("click", ()=> closeModal(btn.closest(".modal-overlay")));
+});
+document.querySelectorAll(".modal-overlay").forEach(overlay=>{
+  overlay.addEventListener("click", (e)=>{ if(e.target === overlay) closeModal(overlay); });
+});
+document.addEventListener("keydown",(e)=>{
+  if(e.key === "Escape"){
+    document.querySelectorAll(".modal-overlay.open").forEach(m=>closeModal(m));
+    if(mobileNav.classList.contains("open")) toggleMobileNav(false);
+  }
+});
+
+/* =====================================================================
+   LEAD MODAL (catalogue download / consultation / first-visit popup)
+   ===================================================================== */
+const leadModal = document.getElementById("leadModal");
+const leadForm = document.getElementById("leadForm");
+const leadSuccess = document.getElementById("leadSuccess");
+const leadRequirementWrap = document.getElementById("lead-requirement-wrap");
+
+function openLeadModal({ catalogue, source, title, sub, eyebrow, submitLabel, showRequirement }){
+  leadForm.style.display = "block";
+  leadSuccess.classList.remove("show");
+  leadForm.reset();
+  clearFormErrors(leadForm);
+  document.getElementById("lead-catalogue").value = catalogue || "";
+  document.getElementById("lead-source").value = source || "";
+  document.getElementById("leadModalEyebrow").textContent = eyebrow || "Catalogue Download";
+  document.getElementById("leadModalTitle").textContent = title || `Get Our Premium ${catalogue || "Furniture"}`;
+  document.getElementById("leadModalSub").textContent = sub || `Enter your details to receive the complete ${catalogue || "catalogue"}.`;
+  document.getElementById("leadSubmitBtn").textContent = submitLabel || "Download Catalogue";
+  leadRequirementWrap.style.display = showRequirement ? "block" : "none";
+  openModal(leadModal);
+  setTimeout(()=> document.getElementById("lead-name").focus(), 350);
+}
+
+document.querySelectorAll("[data-open-lead]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const catalogue = btn.dataset.catalogue || "Furniture Catalogue";
+    openLeadModal({
+      catalogue, source: "catalogue_download",
+      eyebrow: "Catalogue Download",
+      title: `Get Our Premium ${catalogue}`,
+      sub: `Enter your details to receive the complete ${catalogue}.`,
+      submitLabel: "Download Catalogue",
+      showRequirement: false
+    });
+  });
+});
+
+document.querySelectorAll("[data-open-consult]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    openLeadModal({
+      catalogue: "", source: "consultation_request",
+      eyebrow: "Expert Consultation",
+      title: "Talk to Our Furniture Expert",
+      sub: "Share a few details and our design consultant will reach out to plan your space.",
+      submitLabel: "Request Consultation",
+      showRequirement: true
+    });
+  });
+});
+
+/* form validation helpers */
+function clearFormErrors(form){
+  form.querySelectorAll(".field").forEach(f=>f.classList.remove("error"));
+}
+function validateField(input, testFn){
+  const field = input.closest(".field");
+  const ok = testFn(input.value.trim());
+  field.classList.toggle("error", !ok);
+  return ok;
+}
+const isNonEmpty = v => v.length > 1;
+/* STRICT RULE: exactly 10 digits, no more, no less, digits only. */
+const isValidMobile = v => /^\d{10}$/.test(v.trim());
+const isValidEmail = v => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+/* Live input guard for every mobile-number field on the site:
+   - strips anything that isn't a digit as the user types (blocks letters/symbols)
+   - hard-caps at 10 digits, so a user physically cannot type an 11th digit
+   This runs on any input[type=tel], including ones added later (lead modal is
+   already in the DOM, so a direct query is enough). */
+function enforceDigitsOnly(e){
+  const input = e.target;
+  const digitsOnly = input.value.replace(/\D/g, "").slice(0, 10);
+  if(input.value !== digitsOnly) input.value = digitsOnly;
+}
+document.querySelectorAll('input[type="tel"]').forEach(input=>{
+  input.addEventListener("input", enforceDigitsOnly);
+  input.addEventListener("paste", (e)=>{
+    e.preventDefault();
+    const pasted = (e.clipboardData || window.clipboardData).getData("text");
+    const digitsOnly = pasted.replace(/\D/g, "").slice(0, 10);
+    document.execCommand ? document.execCommand("insertText", false, digitsOnly) : (e.target.value = digitsOnly);
+  });
+});
+
+/* -- generate a small valid demo PDF client-side for the download flow -- */
+function escapePdfText(t){ return String(t).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)"); }
+function buildDemoPdf(title, subtitle){
+  const objs = {};
+  objs[1] = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+  objs[2] = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+  objs[3] = "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 6 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+  objs[4] = "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n";
+  const lines = [
+    `BT /F1 26 Tf 72 700 Td (${escapePdfText(title)}) Tj ET`,
+    `BT /F2 13 Tf 72 668 Td (${escapePdfText(subtitle)}) Tj ET`,
+    `BT /F2 11 Tf 72 636 Td (This is a demo placeholder PDF generated for prototype purposes.) Tj ET`,
+    `BT /F2 11 Tf 72 616 Td (Replace this file with the real catalogue PDF before launch.) Tj ET`
+  ];
+  const stream = lines.join("\n");
+  objs[5] = `5 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`;
+  objs[6] = "6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n";
+
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+  for(let i=1;i<=6;i++){ offsets[i] = pdf.length; pdf += objs[i]; }
+  const xrefStart = pdf.length;
+  pdf += "xref\n0 7\n0000000000 65535 f \n";
+  for(let i=1;i<=6;i++){ pdf += String(offsets[i]).padStart(10,"0") + " 00000 n \n"; }
+  pdf += `trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+  return pdf;
+}
+function triggerPdfDownload(catalogueName){
+  const pdfContent = buildDemoPdf(`${CONFIG.brand} — ${catalogueName}`, "Demo Catalogue • Prototype Download");
+  const blob = new Blob([pdfContent], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${catalogueName.replace(/\s+/g,"-")}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=> URL.revokeObjectURL(url), 4000);
+}
+
+/* lead capture: store locally (works instantly, no backend needed) AND
+   attempt to actually email the lead via FormSubmit (formsubmit.co) — a
+   free, no-signup form-relay service. The very first submission after
+   CONFIG.leadsEmail is set will trigger a one-time activation email from
+   FormSubmit to that address; click "Activate" there once and every
+   submission after that lands in the inbox for real. Network calls to
+   formsubmit.co may be blocked inside this preview sandbox — that's a
+   sandbox restriction, not a bug — but it works once the file is hosted
+   or opened directly in a browser. */
+function saveLead(lead){
+  try{
+    const key = "vf_leads";
+    const existing = JSON.parse(localStorage.getItem(key) || "[]");
+    existing.push(lead);
+    localStorage.setItem(key, JSON.stringify(existing));
+  }catch(e){ /* storage unavailable — fail silently in prototype */ }
+  console.log("Lead captured:", lead);
+  sendLeadEmail(lead);
+}
+function sendLeadEmail(lead){
+  if(!CONFIG.leadsEmail) return;
+  fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.leadsEmail)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      _subject: `New ${lead.source || "website"} lead — ${lead.name || "Vintage Furniture site"}`,
+      ...lead
+    })
+  }).catch(()=>{ /* offline / blocked network — lead is still saved locally above */ });
+}
+
+leadForm.addEventListener("submit",(e)=>{
+  e.preventDefault();
+  clearFormErrors(leadForm);
+  const name = document.getElementById("lead-name");
+  const mobile = document.getElementById("lead-mobile");
+  const location = document.getElementById("lead-location");
+  const requirement = document.getElementById("lead-requirement");
+  const catalogue = document.getElementById("lead-catalogue").value;
+  const source = document.getElementById("lead-source").value;
+
+  let valid = true;
+  if(!validateField(name, isNonEmpty)) valid = false;
+  if(!validateField(mobile, isValidMobile)) valid = false;
+  if(!validateField(location, isNonEmpty)) valid = false;
+  if(!valid) return;
+
+  const lead = {
+    name: name.value.trim(), mobile: mobile.value.trim(), location: location.value.trim(),
+    requirement: requirement.value.trim(), catalogueRequested: catalogue || null,
+    source: source || "lead_modal", date: new Date().toISOString()
+  };
+  saveLead(lead);
+
+  leadForm.style.display = "none";
+  const successTitle = document.getElementById("leadSuccessTitle");
+  const successMsg = document.getElementById("leadSuccessMsg");
+  if(catalogue){
+    successTitle.textContent = "Thank you!";
+    successMsg.textContent = "Your catalogue download is starting now.";
+    triggerPdfDownload(catalogue);
+  } else {
+    successTitle.textContent = "Request received!";
+    successMsg.textContent = "Our furniture expert will call you shortly to plan your space.";
+  }
+  leadSuccess.classList.add("show");
+  showToast(catalogue ? "Catalogue download started." : "Consultation request sent.");
+  setTimeout(()=> closeModal(leadModal), 3200);
+});
+
+/* =====================================================================
+   PRODUCT QUICK VIEW MODAL
+   ===================================================================== */
+const productModal = document.getElementById("productModal");
+function openProductModal(p){
+  const pmImg = document.getElementById("pmImg");
+  pmImg.removeAttribute("data-resilient");
+  pmImg.src = p.img;
+  pmImg.alt = p.name;
+  applyImageResilience(document.getElementById("productModal"));
+  document.getElementById("pmCat").textContent = p.cat;
+  document.getElementById("pmTitle").textContent = p.name;
+  document.getElementById("pmDesc").textContent = p.desc;
+  const specsEl = document.getElementById("pmSpecs");
+  specsEl.innerHTML = p.specs.map(([k,v])=>`<li><span>${k}</span><span>${v}</span></li>`).join("");
+  document.getElementById("pmEnquireWa").onclick = ()=> window.open(waLink(`Hi Vintage Furniture, I'd like to enquire about the ${p.name}.`), "_blank");
+  document.getElementById("pmDownload").onclick = ()=>{
+    closeModal(productModal);
+    openLeadModal({
+      catalogue: `${p.cat} Catalogue`, source: "product_quick_view",
+      eyebrow: "Catalogue Download",
+      title: `Get Our Premium ${p.cat} Catalogue`,
+      sub: `Enter your details to receive the complete ${p.cat} Catalogue.`,
+      submitLabel: "Download Catalogue", showRequirement:false
+    });
+  };
+  openModal(productModal);
+}
+
+/* =====================================================================
+   CONTACT FORM (inline enquiry)
+   ===================================================================== */
+const contactForm = document.getElementById("contactForm");
+const contactSuccess = document.getElementById("contactSuccess");
+contactForm.addEventListener("submit",(e)=>{
+  e.preventDefault();
+  clearFormErrors(contactForm);
+  const name = document.getElementById("cf-name");
+  const mobile = document.getElementById("cf-mobile");
+  const email = document.getElementById("cf-email");
+  const location = document.getElementById("cf-location");
+  let valid = true;
+  if(!validateField(name, isNonEmpty)) valid = false;
+  if(!validateField(mobile, isValidMobile)) valid = false;
+  if(!validateField(location, isNonEmpty)) valid = false;
+  if(!validateField(email, isValidEmail)) valid = false;
+  if(!valid) return;
+
+  const lead = {
+    name: name.value.trim(), mobile: mobile.value.trim(), email: email.value.trim(),
+    location: location.value.trim(), requirement: document.getElementById("cf-requirement").value,
+    message: document.getElementById("cf-message").value.trim(),
+    source: "contact_form", date: new Date().toISOString()
+  };
+  saveLead(lead);
+  contactForm.querySelectorAll(".form-grid, button[type=submit]").forEach(el=> el.style.display = "none");
+  contactSuccess.classList.add("show");
+  showToast("Enquiry submitted successfully.");
+});
+
+/* =====================================================================
+   NEW-VISITOR POPUP (first visit, timed / scroll trigger)
+   ===================================================================== */
+(function initFirstVisitPopup(){
+  const SESSION_KEY = "vf_popup_shown";
+  const SUBMIT_KEY = "vf_popup_submitted";
+  if(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SUBMIT_KEY)) return;
+
+  let triggered = false;
+  function trigger(){
+    if(triggered) return;
+    triggered = true;
+    sessionStorage.setItem(SESSION_KEY, "1");
+    openLeadModal({
+      catalogue: "", source: "first_visit_popup",
+      eyebrow: "Welcome",
+      title: "Looking for Premium Furniture?",
+      sub: "Get our latest furniture collection and catalogue.",
+      submitLabel: "Get Catalogue",
+      showRequirement: false
+    });
+  }
+  const timer = setTimeout(trigger, 7000);
+  window.addEventListener("scroll", function onScroll(){
+    if(window.scrollY > window.innerHeight * 0.6){
+      trigger();
+      window.removeEventListener("scroll", onScroll);
+    }
+  }, { passive:true });
+
+  // if the visitor submits any lead form, don't show this popup again this session/device
+  leadForm.addEventListener("submit", ()=>{
+    localStorage.setItem(SUBMIT_KEY, "1");
+    clearTimeout(timer);
+  }, { once:false });
+})();
+
+/* =====================================================================
+   TOAST
+   ===================================================================== */
+applyImageResilience(document);
+
+let toastTimer;
+function showToast(msg){
+  const toast = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> toast.classList.remove("show"), 3200);
+}
+</script>
+</body>
+</html>
+
+
+
+
